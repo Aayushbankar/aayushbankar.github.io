@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('research');
+  const posts = await getCollection('research', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -16,11 +16,25 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const wordCount = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(wordCount / 200));
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  author: { '@type': 'Person', name: post.data.author, url: 'https://aayushbankar.github.io/about' },
+  mainEntityOfPage: `https://aayushbankar.github.io/research/${post.id}/`,
+  ...(post.data.cveId ? { identifier: post.data.cveId } : {}),
+};
 ---
 
 <BaseLayout
   title={`${post.data.title} — Field Note by Aayush Bankar`}
   description={post.data.description}
+  jsonLd={articleJsonLd}
 >
   <div class="wrap-wide pt-10 pb-28 sm:py-16">
     <div class="max-w-4xl mx-auto">
@@ -47,6 +61,14 @@ const { Content } = await render(post);
           <time class="font-micro text-bone-500 text-xs tracking-wider" datetime={post.data.publishDate.toISOString()}>
             {post.data.publishDate.toISOString().split('T')[0]}
           </time>
+          {post.data.updatedDate && (
+            <>
+              <span class="text-bone-600 font-micro text-xs">&bull;</span>
+              <span class="font-micro text-bone-500 text-xs tracking-wider">Updated <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toISOString().split('T')[0]}</time></span>
+            </>
+          )}
+          <span class="text-bone-600 font-micro text-xs">&bull;</span>
+          <span class="font-micro text-bone-500 text-xs tracking-wider">{readingMinutes} min read</span>
         </div>
 
         <h1 class="display text-3xl sm:text-4xl lg:text-5xl text-bone-50 leading-[1.08] mb-5">

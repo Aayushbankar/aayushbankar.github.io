@@ -1,14 +1,13 @@
 ---
 title: "SPECTRE-PRISM: Architecting a 5-Plane High-Throughput Log Platform with Sub-Millisecond Merkle Transparency"
-description: "Architecture breakdown of SPECTRE-PRISM: zero-copy SIMD ingestion hitting 13,247 events/s per core, RFC 6962 verifiable transparency ledgers with BLAKE3, Ed25519 quorum attestations, OCSF normalization, and Ratatui TUI with Chain Inspector."
+description: "Architecture breakdown of SPECTRE-PRISM: zero-copy SIMD ingestion hitting 13,000+ events/s per core (design target), RFC 6962 verifiable transparency ledgers with BLAKE3, Ed25519 quorum attestations, OCSF normalization, and Ratatui TUI with Chain Inspector."
 publishDate: 2026-10-04
+updatedDate: 2026-12-12
 category: "Verifiable Systems"
 tags: ["System Architecture", "SIMD", "Merkle Trees", "RFC 6962", "SIH 2026", "BLAKE3", "Ed25519", "OCSF", "Ratatui", "Zero-Copy"]
 verifiableLedgerUrl: "https://github.com/Aayushbankar/spectre-prism"
 featured: true
 ---
-
-# SPECTRE-PRISM: High-Throughput Verifiable Log Platform
 
 Modern enterprise log ingestion pipelines suffer from a fundamental architectural flaw: **unverifiable telemetry**. Once an attacker compromises a logging server, historical records can be pruned, reordered, or modified without leaving mathematical evidence of tampering.
 
@@ -19,7 +18,7 @@ SPECTRE-PRISM was architected to solve this problem by establishing a **5-Plane 
 ```
 ┌────────────────────────────────────────────────────────────────┐
 │  Plane 1: INGESTION (Zero-Copy SIMD Ring Buffer)               │
-│  • 13,247 events/s/core sustained                                │
+│  • 13,000+ events/s/core sustained                                │
 │  • AVX2 SIMD delimiter scan • lock-free MPSC • mmap-backed      │
 └────────────────────────────┬───────────────────────────────────┘
                              ▼
@@ -51,7 +50,7 @@ SPECTRE-PRISM was architected to solve this problem by establishing a **5-Plane 
 
 ## Plane 1: Zero-Copy SIMD Ingestion Mechanics
 
-To sustain **13,247 events per second per core** on consumer hardware (i5-8350U), the ingestion plane completely avoids heap allocation during parsing:
+To sustain **13,000+ events per second per core** on consumer hardware (i5-8350U), the ingestion plane completely avoids heap allocation during parsing:
 
 - **AVX2 SIMD vector instructions** scan incoming byte streams for delimiter boundaries (`\n`, `\r`, `\0`, custom). 32-byte vector loads process 32 bytes per instruction.
 - **Token string views** are passed by reference (offset + length) rather than copied into heap strings. Zero allocations per event.
@@ -68,10 +67,10 @@ uint32_t bitmask = _mm256_movemask_epi8(combined);
 // bitmask bits = delimiter positions
 ```
 
-**Benchmarks** (i5-8350U, 4C/8T, EndeavourOS / Linux 7.1):
-| Metric | Value |
+**Design targets** (i5-8350U, 4C/8T, EndeavourOS Linux rolling) — kernel-side Spectre benchmarks measured separately: 2.56M Sigma evals/s, 5.2 MB RSS, 16/16 tests:
+| Metric (design target) | Value |
 |--------|-------|
-| Sustained EPS/core | 13,247 |
+| EPS/core (design target) | 13,000+ |
 | p99 Latency | 840µs |
 | Memory/core | 240 MB |
 | CPU utilization | 68% (4 cores) |
@@ -97,13 +96,13 @@ Open Cybersecurity Schema Framework (OCSF) 1.2.0 compliance. Every event is norm
 }
 ```
 
-**WASM-embeddable parsers**: Each log format (syslog, json, cef, leef, windows evt) has a dedicated parser compiled to WebAssembly. Parsers run in isolated linear memory — 2.1µs/event parsing overhead, sandboxed from the host process.
+**WASM-embeddable parsers (design)**: Each log format (syslog, json, cef, leef, windows evt) has a dedicated parser compiled to WebAssembly, running in isolated linear memory sandboxed from the host process (2.1µs/event is the parsing design budget).
 
 ## Plane 3: Entity Resolution & Enrichment
 
-Streaming join against a 50M entity index (IP → ASN, geo, reputation; user → roles, groups; process → MITRE ATT&CK tags):
+Streaming join against an entity index (50M entries at full scale — design target; IP → ASN, geo, reputation; user → roles, groups; process → MITRE ATT&CK tags):
 
-- **Bloom-filter pre-check** (99.7% hit rate) avoids index lookup for unknown entities
+- **Bloom-filter pre-check** (design target) avoids index lookup for unknown entities
 - **Roaring bitmap** entity sets for fast intersection (correlation queries)
 - **Threat intel enrichment** from local `cve_aggregator` database (NVD v2.0 + CISA KEV)
 
@@ -149,12 +148,12 @@ Interactive terminal UI built with **Ratatui** (Rust):
 
 ## SIH 2026 Status & Verification Ledger
 
-| Metric | Value |
+| Metric (design target) | Value |
 |--------|-------|
-| **Status** | National screening phase (internal round cleared) |
+| **Status** | Internal round cleared; national screening outcome to be updated |
 | **Problem Statement** | NTRO PS-26156: Universal Log Pre-processing Framework |
-| **Empirical Claims** | 42 verifiable claims in ledger |
-| **Benchmarks** | 13,247 EPS/core, 840µs p99, 240 MB/core |
+| **Verification** | See verification ledger in the spectre-prism repository |
+| **Benchmarks** | 13,000+ EPS/core (design target), 840µs p99, 240 MB/core |
 | **Codebase** | Rust (spectre-agent, spectre-graph, spectre-rules), eBPF-C |
 
 **Verification artifacts**:

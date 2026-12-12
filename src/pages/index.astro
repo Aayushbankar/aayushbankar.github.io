@@ -9,7 +9,7 @@ import { findings } from '../data/findings';
 import { allSystems } from '../data/systems';
 import { collab } from '../data/collab';
 
-const posts = await getCollection('research');
+const posts = await getCollection('research', ({ data }) => !data.draft);
 const latestPosts = posts
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
   .slice(0, 4);
@@ -167,16 +167,16 @@ const heroName = ['AAYUSH', 'BANKAR'];
     <div class="ticker-track gap-10 font-micro text-[11px] tracking-[0.16em] uppercase text-bone-500">
       <span class="flex gap-10 pr-10">
         <span><span class="text-ember-400">●</span> CVE-2026-46242 · ARM64 GKI Verification (0/102k Hits)</span>
-        <span><span class="text-ember-400">●</span> SPECTRE-PRISM · SIH National Screening (13.2k EPS)</span>
+        <span><span class="text-ember-400">●</span> SPECTRE-PRISM · SIH National Screening (13k EPS target)</span>
         <span><span class="text-brass-400">●</span> Wolvie · Sub-Second Offline Voice Pipeline (530ms)</span>
-        <span><span class="text-moss-400">●</span> Campus Web Portal · 500+ Daily Active Users</span>
+        <span><span class="text-moss-400">●</span> Campus Web Portal · 500+ Students Served</span>
         <span><span class="text-brass-400">●</span> QuantLab · Indian Market Friction Simulation</span>
       </span>
       <span class="flex gap-10 pr-10" aria-hidden="true">
         <span><span class="text-ember-400">●</span> CVE-2026-46242 · ARM64 GKI Verification (0/102k Hits)</span>
-        <span><span class="text-ember-400">●</span> SPECTRE-PRISM · SIH National Screening (13.2k EPS)</span>
+        <span><span class="text-ember-400">●</span> SPECTRE-PRISM · SIH National Screening (13k EPS target)</span>
         <span><span class="text-brass-400">●</span> Wolvie · Sub-Second Offline Voice Pipeline (530ms)</span>
-        <span><span class="text-moss-400">●</span> Campus Web Portal · 500+ Daily Active Users</span>
+        <span><span class="text-moss-400">●</span> Campus Web Portal · 500+ Students Served</span>
         <span><span class="text-brass-400">●</span> QuantLab · Indian Market Friction Simulation</span>
       </span>
     </div>

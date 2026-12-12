@@ -11,15 +11,37 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = 'Aayush Bankar — Systems Security & Low-Level Engineering',
   description = 'Systems security research, Linux kernel & Android vulnerabilities, and high-performance verifiable architectures.',
-  image = '/assets/hero.svg',
+  image = '/og.png',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Aayush Bankar',
+      url: 'https://aayushbankar.github.io/',
+      email: 'aayushbankar42@gmail.com',
+      jobTitle: 'AI-Augmented Systems Builder & Security Researcher',
+      address: { '@type': 'PostalAddress', addressLocality: 'Gandhinagar', addressRegion: 'Gujarat', addressCountry: 'IN' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Government Polytechnic Gandhinagar' },
+      sameAs: ['https://github.com/Aayushbankar', 'https://www.linkedin.com/in/aayushbankar/'],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Aayush Bankar — Research Portfolio',
+      url: 'https://aayushbankar.github.io/',
+      author: { '@type': 'Person', name: 'Aayush Bankar' },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -52,6 +74,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.site)} />
+
+    <meta name="theme-color" content="#0c0c0b" />
+    <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+    {Astro.props.jsonLd && <script type="application/ld+json" set:html={JSON.stringify(Astro.props.jsonLd)} />}
 
     <!-- Alternate RSS Feed -->
     <link rel="alternate" type="application/rss+xml" title="Aayush Bankar Research Feed" href="/rss.xml" />

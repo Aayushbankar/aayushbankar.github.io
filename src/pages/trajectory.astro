@@ -14,7 +14,7 @@ const architecturalDecisions = [
     title: 'Rust Zero-Copy over C++ for Kernel Log Ingestion',
     context: 'Evaluating high-throughput log ingestion architectures for the SIH 2026 detection engine.',
     decision: 'Selected Rust with Linux eBPF BPF_MAP_TYPE_RINGBUF. The borrow checker strictly guarantees thread-safe zero-copy memory slices across user/kernel boundaries without requiring runtime garbage collection pauses.',
-    consequence: 'Achieved 13,247 EPS/core on standard 4-core hardware with zero memory safety panics across 1M synthetic tracepoints.',
+    consequence: 'Designed SPECTRE-PRISM ingestion for 13,000+ EPS/core (design target) on standard 4-core hardware.',
   },
   {
     id: 'ADR-02',
@@ -62,7 +62,7 @@ const eras = [
   {
     era: '2025',
     title: 'Campus Scale & Kernel Instrumentation',
-    desc: 'Architecting IT department portal for 500+ daily peers while instrumenting eBPF syscall telemetry.',
+    desc: 'Architecting IT department portal for 500+ students while instrumenting eBPF syscall telemetry.',
     milestones: careerTimeline.filter(m => m.year === '2025'),
   },
   {
@@ -74,7 +74,7 @@ const eras = [
   {
     era: '2026+',
     title: 'National Screening & Lateral B.E. Entry',
-    desc: 'SIH 2026 screening candidate with 13,247 EPS/core SPECTRE-PRISM engine while preparing for B.E.',
+    desc: 'SIH 2026 screening candidate with 13,000+ EPS/core (design target) SPECTRE-PRISM engine while preparing for B.E.',
     milestones: careerTimeline.filter(m => m.year === '2026+'),
   },
 ];
@@ -122,7 +122,7 @@ const eras = [
         </div>
         <div class="p-3.5 rounded-xl bg-ink-950/80 border border-bone-50/10">
           <p class="font-display text-xl sm:text-2xl text-ember-400 font-semibold">500+</p>
-          <p class="font-micro text-[9px] uppercase tracking-wider text-bone-500 mt-0.5">Daily Campus Users</p>
+          <p class="font-micro text-[9px] uppercase tracking-wider text-bone-500 mt-0.5">Department Students</p>
         </div>
         <div class="p-3.5 rounded-xl bg-ink-950/80 border border-bone-50/10">
           <p class="font-display text-xl sm:text-2xl text-moss-500 font-semibold">{techNodes.length} Nodes</p>

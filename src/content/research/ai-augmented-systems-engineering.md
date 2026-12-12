@@ -2,13 +2,12 @@
 title: "AI-Augmented Systems Engineering: Directing Autonomous Agents in Vulnerability Research"
 description: "How to escape the 'vibe-coding' trap: an empirical, evidence-driven methodology for orchestrating multi-agent LLMs to reproduce kernel vulnerabilities and architect verifiable systems without losing technical depth. The 5-phase methodology used for Bad Epoll, SPECTRE-PRISM, and QuantLab."
 publishDate: 2026-09-28
+updatedDate: 2026-12-12
 category: "AI Engineering"
 tags: ["AI Orchestration", "Vulnerability Research", "Verification Ledger", "Autonomous Agents", "Prompt Architecture", "Bad Epoll", "SPECTRE-PRISM", "QuantLab"]
 verifiableLedgerUrl: "https://github.com/Aayushbankar/aayushbankar.github.io"
 featured: false
 ---
-
-# AI-Augmented Systems Engineering
 
 Over the past two years, software engineering has shifted toward generative AI. While rapid prototyping allows developers to quickly scaffold applications, applying AI agents to **low-level systems security and kernel vulnerability research** presents unique failure modes:
 
@@ -99,7 +98,7 @@ Evidence: 102,740 race attempts, 0 hits, 21 dead ends documented
 Location: DEAD_ENDS_REGISTER.md, EXPERIMENT_INDEX.md
 ```
 
-**Ledger format** (markdown, machine-parseable):
+**Ledger format** (illustrative example, markdown, machine-parseable):
 
 ```markdown
 ## VERIFICATION_LEDGER
@@ -115,7 +114,7 @@ Location: DEAD_ENDS_REGISTER.md, EXPERIMENT_INDEX.md
 ### CLAIM-042
 **Statement**: Tier 2 race not naturally schedulable on Android GKI 6.1
 **Type**: Negative Result
-**Test Vector**: 102,740 iterations of race trigger on Pixel 7a (android14-6.1)
+**Test Vector**: 102,740 iterations of race trigger on Android 14 GKI 6.1.23 (deliberately backported-vulnerable build)
 **Result**: FAIL — 0 hits, all attempts time out or panic preemptively
 **Dead Ends**: 21 (see DEAD_ENDS_REGISTER.md)
 **Timestamp**: 2026-08-03T09:17:44+05:30
@@ -164,9 +163,9 @@ The final phase produces artifacts that outlive the exploit:
 | Phase | Artifact | Status |
 |-------|----------|--------|
 | 1 Threat Model | Overfitting → transaction cost decay → PBO | ✅ |
-| 2 Lab Harness | CPCV (k=16, p=4, embargo=10) + AR(1) synthetic tests | ✅ |
+| 2 Lab Harness | CPCV (N=10, k=2, 45 paths, embargo=10) + synthetic tests | ✅ |
 | 3 AI Synthesis | Python engine (SMA/RSI/Momentum) + Almgren-Chriss √model | ✅ |
-| 4 Proof Ledger | DSR=0.73, 31% OOS decay, Sortino, 7 simulation charts | ✅ |
+| 4 Proof Ledger | Friction destroys 48.2% of momentum alpha (Sharpe 0.359→0.186); PBO 60% (133-config sweep) | ✅ |
 | 5 Harden | GTU DI05000341 minor project submission | ✅ |
 
 ---

@@ -7,6 +7,8 @@ const research = defineCollection({
     title: z.string(),
     description: z.string(),
     publishDate: z.date(),
+    updatedDate: z.date().optional(),
+    draft: z.boolean().default(false).optional(),
     author: z.string().default('Aayush Bankar'),
     category: z.enum([
       'Kernel & Exploitation',

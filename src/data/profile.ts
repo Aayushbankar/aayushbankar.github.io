@@ -57,7 +57,7 @@ export const profile = {
     degree: 'Diploma in Information Technology',
     cpi: '8.60 / 10.0',
     status: 'Final Year (Semester 6)',
-    role: 'Lead Developer, Department Web Portal (itgpg.github.io, 500+ daily users)',
+    role: 'Lead Developer, Department Web Portal (itgpg.github.io, 500+ students)',
     nextStep: 'DDCET lateral-entry preparation → B.E. (Bachelor of Engineering)',
   },
 
@@ -74,7 +74,7 @@ export const profile = {
     cpu: 'Intel Core i5-8350U (4 Cores / 8 Threads @ 1.70 GHz, Turbo to 3.6 GHz)',
     ram: '8 GB DDR4 RAM',
     storage: '512 GB NVMe SSD',
-    os: 'EndeavourOS (Arch Linux rolling, Linux 7.1 Kernel)',
+    os: 'EndeavourOS (Arch Linux rolling)',
     gpu: 'Intel UHD Graphics 620 (Integrated)',
     virtualization: 'QEMU/KVM with GDB telemetry & KASAN/UBSAN harnesses',
     edgeAi: 'llama.cpp CPU quantization (Q4_K_M GGUF, 100% offline on 8GB)',

@@ -95,8 +95,8 @@ export const allSystems: SystemProject[] = [
     benchmarks: [
       {
         label: 'Ingestion Throughput',
-        value: '13,247 EPS/core',
-        detail: 'Zero-copy SIMD ring buffer stream per CPU core without packet drops',
+        value: '13,000+ EPS/core',
+        detail: 'Design target — zero-copy SIMD ring buffer stream per CPU core',
       },
       {
         label: 'Sigma Evaluation',
@@ -133,7 +133,7 @@ export const allSystems: SystemProject[] = [
       { key: 'Audit Ledger Structure', value: 'RFC 6962 Verifiable Merkle Tree using BLAKE3 hashes' },
       { key: 'Consensus & Signatures', value: 'Ed25519 m-of-n multi-signature audit quorum' },
       { key: 'Active Containment', value: 'Two-phase signal isolation: SIGSTOP freeze -> SIGKILL termination' },
-      { key: 'Daemon Memory Budget', value: '5.2 MB steady-state RSS under 13,000+ EPS live load' },
+      { key: 'Daemon Memory Budget', value: '5.2 MB steady-state RSS (measured, Spectre daemon)' },
     ],
     planes: [
       {
@@ -173,7 +173,7 @@ export const allSystems: SystemProject[] = [
     highlights: [
       'Cleared college institutional screening for Smart India Hackathon (SIH 2026, NTRO problem statement SIH26156).',
       'Eliminated PID reuse collisions by indexing nodes on (PID, start_time_ns) composite keys.',
-      'Achieved 13,247 EPS per CPU core while maintaining steady-state RSS under 5.2 MB.',
+      'Designed for 13,000+ EPS per CPU core (target); kernel-side Sigma evaluation measured at 2.56M evals/s (0.39 µs/eval) with 5.2 MB RSS.',
     ],
     verification: 'Hardware-verified on local test bench under QEMU and bare-metal Ubuntu 24.04 kernel 6.8+.',
   },
@@ -290,30 +290,30 @@ export const allSystems: SystemProject[] = [
     badgeType: 'brass',
     tagline: 'Event-Driven Simulation with Indian Market Friction',
     description:
-      'GTU Diploma Semester 5 minor project (DI05000341). An event-driven backtesting engine modeling statutory Indian taxes (STT, stamp duty, GST) and Almgren-Chriss nonlinear slippage, using Combinatorial Purged Cross-Validation (CPCV) with embargo and Deflated Sharpe Ratio to assess overfitting.',
+      'GTU Diploma Semester 5 minor project (DI05000341). An event-driven backtesting engine modeling statutory Indian taxes (STT, stamp duty, GST) and Almgren-Chriss nonlinear slippage, using Combinatorial Purged Cross-Validation (CPCV) with embargo and Deflated Sharpe Ratio to assess overfitting. Co-authored with Meet Patel (frontend/UI/desktop); my role: engine, API, mathematics and cost models.',
     overview:
       'Grounded in the SEBI 2024 retail trading study—which revealed 93% of active retail traders in India lost money, with transaction friction accounting for 28% of gross losses. QuantLab exposes the statistical illusions in retail trading strategies by enforcing rigorous empirical friction. It replaces naive frictionless backtests with discrete event simulation, modeling Almgren-Chriss square-root market impact and the exact Indian statutory tax schedule (STT, stamp duty, GST, SEBI turnover, brokerage caps). Overfitting is audited using Combinatorial Purged Cross-Validation (N=10, k=2, 45 paths) with 10-bar embargoes and Deflated Sharpe Ratio penalties.',
     plateImage: '/figures/card-quantlab.svg',
     benchmarks: [
       {
-        label: 'Deflated Sharpe',
-        value: '0.73 DSR',
-        detail: 'Multi-testing penalty applied across 10 trial strategies',
+        label: 'Alpha Destroyed by Friction',
+        value: '48.2%',
+        detail: 'Momentum alpha after full statutory cost stack (Sharpe 0.359 → 0.186)',
       },
       {
-        label: 'OOS Sharpe Decay',
-        value: '31% Decay',
-        detail: 'In-sample Sharpe 2.84 degrades to 1.96 under CPCV embargo',
+        label: 'Prob. of Backtest Overfitting',
+        value: '60.0% PBO',
+        detail: '133-configuration sweep, 95% bootstrap CI [44.4%, 73.3%]',
       },
       {
-        label: 'AR(1) Embargo Shift',
-        value: '28.9% → 37.8%',
-        detail: 'Probability of Backtest Overfitting exposed by 5% purge',
+        label: 'Validation',
+        value: 'CPCV + DSR',
+        detail: 'Combinatorial purged CV (N=10, k=2, 45 paths, embargo) + Deflated Sharpe Ratio',
       },
       {
         label: 'Statutory Drag',
-        value: '₹384.81 / trade',
-        detail: 'Taxes consume ~3.85% of profit on ₹1L round-trip',
+        value: 'Exact stack',
+        detail: 'STT + DP + stamp + GST + exchange/SEBI/IPFT + Almgren–Chriss impact, to the paise',
       },
       {
         label: 'Execution Model',
@@ -332,12 +332,12 @@ export const allSystems: SystemProject[] = [
       { key: 'Overfitting Metrics', value: 'Deflated Sharpe Ratio (DSR), Probability of Backtest Overfitting (PBO)' },
       { key: 'Slippage Model', value: 'Almgren-Chriss square-root temporary & permanent execution impact' },
       { key: 'Statutory Fee Schedule', value: 'Brokerage (₹20 cap) + STT (0.10%) + Stamp Duty (0.015%) + GST (18%) + Exchange (0.00297%)' },
-      { key: 'Universe Analyzed', value: 'NIFTY 50 + 100 liquid midcaps across 7 sectors (5-year continuous history)' },
+      { key: 'Universe Analyzed', value: '10 NSE large-caps, daily bars 2019–2024 (14,800 bars)' },
       { key: 'Lookahead Guard', value: 'T+1 invariant strictly separating signal calculation from execution fill' },
-      { key: 'User Interface', value: 'Interactive Streamlit comparison matrix and automated performance tearsheet generator' },
+      { key: 'User Interface', value: 'FastAPI backend + Next.js workstation + Tauri desktop shell (Streamlit fallback)' },
     ],
     quantMetrics: {
-      universe: 'NIFTY 50 + 100 liquid midcaps across 7 sectors',
+      universe: '10 NSE large-caps',
       period: '2019-01-01 to 2024-12-31 (5-year continuous history)',
       bars: 'Daily EOD bars via Yahoo Finance with adjustment factors',
       costs:
@@ -345,8 +345,8 @@ export const allSystems: SystemProject[] = [
       validation: 'CPCV (N=10, k=2, 45 paths, embargo=10 bars), Deflated Sharpe Ratio, Sortino ratio, PBO calculation',
       sebiContext:
         'Grounded in SEBI 2024 study: 93% of active retail traders in India lost money; transaction costs accounted for 28% of gross losses.',
-      dsr: '0.73 across 10 trials',
-      oosDecay: '31% degradation between in-sample and cross-validated out-of-sample',
+      dsr: 'PBO 60.0% across 133-configuration sweep (95% CI [44.4%, 73.3%])',
+      oosDecay: 'Statutory friction destroys 48.2% of momentum alpha (Sharpe 0.359 → 0.186)',
     },
     charts: [
       {
@@ -362,7 +362,7 @@ export const allSystems: SystemProject[] = [
       {
         file: 'sharpe_comparison.png',
         title: 'In-Sample vs OOS Sharpe',
-        desc: 'In-sample Sharpe ratio of 2.84 falls to 1.96 under out-of-sample combinatorial purged testing.',
+        desc: 'Momentum Sharpe falls from 0.359 (gross) to 0.186 after statutory friction.',
       },
       {
         file: 'cagr_sharpe_comparison.png',
@@ -380,7 +380,7 @@ export const allSystems: SystemProject[] = [
         desc: '5-year monthly return heatmap revealing regime changes and cost drag distribution shift.',
       },
     ],
-    tech: ['Python', 'Pandas', 'NumPy', 'Streamlit', 'Statsmodels', 'Almgren-Chriss Model'],
+    tech: ['Python', 'Pandas', 'NumPy', 'FastAPI', 'Next.js', 'Tauri', 'Almgren-Chriss Model'],
     repoUrl: 'https://github.com/Aayushbankar/Quantlab',
     highlights: [
       'Models statutory Indian taxes that wipe out typical algorithmic paper gains.',
@@ -564,17 +564,17 @@ export const allSystems: SystemProject[] = [
     domain: 'Production & Platforms',
     status: 'Live in Production',
     badgeType: 'moss',
-    tagline: 'Zero-Cost Static Campus Web Platform Serving 500+ Daily Users',
+    tagline: 'Zero-Cost Static Campus Web Platform Serving 500+ Students',
     description:
-      'The official digital platform for the Information Technology Department at Government Polytechnic Gandhinagar. Built with a Thick-Client Architecture utilizing Jekyll static compilation, HTML5, CSS3, and vanilla JavaScript client-side routing, hosted on GitHub Pages with 0 cost while serving 500+ daily campus users.',
+      'The official digital platform for the Information Technology Department at Government Polytechnic Gandhinagar. Built with a Thick-Client Architecture utilizing Jekyll static compilation, HTML5, CSS3, and vanilla JavaScript client-side routing, hosted on GitHub Pages with 0 cost while serving department students and faculty.',
     overview:
-      'Built and maintained as the official primary web presence for the IT Department at Govt. Polytechnic Gandhinagar. Designed for zero recurring infrastructure overhead, the platform implements a thick-client architecture with Jekyll static site compilation, semantic HTML5, CSS3, and modular vanilla JavaScript client-side routing. Deployed via GitHub Pages with automated CI/CD at ₹0 hosting cost, delivering institutional circulars, academic syllabi, and student resources with sub-400ms loading speeds to 500+ daily campus users.',
+      'Built and maintained as the official primary web presence for the IT Department at Govt. Polytechnic Gandhinagar. Designed for zero recurring infrastructure overhead, the platform implements a thick-client architecture with Jekyll static site compilation, semantic HTML5, CSS3, and modular vanilla JavaScript client-side routing. Deployed via GitHub Pages with automated CI/CD at ₹0 hosting cost, delivering institutional circulars, academic syllabi, and student resources to department students and faculty.',
     plateImage: '/figures/card-itgpg.svg',
     benchmarks: [
       {
-        label: 'Active Users',
-        value: '500+ Daily DAU',
-        detail: 'Active daily student body and engineering faculty usage',
+        label: 'Department Strength',
+        value: '500+ Students',
+        detail: 'Department student strength, served daily with faculty',
       },
       {
         label: 'Hosting Cost',
@@ -582,14 +582,14 @@ export const allSystems: SystemProject[] = [
         detail: 'Permanent zero-cost architecture hosted on GitHub Pages static edge',
       },
       {
-        label: 'Production Uptime',
-        value: '99.98%',
-        detail: 'Sustained edge uptime since deployment in 2024',
+        label: 'Deployment',
+        value: 'GitHub Pages',
+        detail: 'Automated CI/CD edge deployment at zero hosting cost',
       },
       {
-        label: 'Load Performance',
-        value: '< 400 ms FCP',
-        detail: 'First Contentful Paint on mobile cellular campus connections',
+        label: 'Access',
+        value: 'All devices',
+        detail: 'Responsive static site for students and faculty',
       },
     ],
     specSheet: [
@@ -597,17 +597,17 @@ export const allSystems: SystemProject[] = [
       { key: 'Static Compilation', value: 'Jekyll static compilation with automated GitHub Pages edge deployment' },
       { key: 'Frontend Stack', value: 'HTML5, CSS3, and modular Vanilla JavaScript (Zero framework overhead)' },
       { key: 'Hosting & CDN', value: 'GitHub Pages with 0 cost (Permanent zero infrastructure budget)' },
-      { key: 'Active Scale', value: 'Serving 500+ daily campus users (students, faculty, and administration)' },
+      { key: 'Active Scale', value: 'Serving department students and faculty (students, faculty, and administration)' },
       { key: 'Accessibility & Mobile', value: 'Responsive across 320px to 4K displays with ARIA standards' },
       { key: 'Status', value: 'Official departmental website currently active in production' },
-      { key: 'Live URL', value: 'https://itgpg.github.io/it/' },
+      { key: 'Live URL', value: 'https://itgpg.github.io/' },
     ],
     tech: ['Jekyll', 'GitHub Pages', 'HTML5', 'CSS3', 'Vanilla JavaScript'],
     repoUrl: 'https://github.com/itgpg/it',
-    liveUrl: 'https://itgpg.github.io/it/',
+    liveUrl: 'https://itgpg.github.io/',
     highlights: [
       'Official departmental web portal for Government Polytechnic Gandhinagar.',
-      'Sustains 500+ daily active campus users with 99.98% uptime at $0 hosting expense.',
+      'Official departmental portal at $0 hosting cost on GitHub Pages.',
       'Thick-client routing in vanilla JavaScript with Jekyll static compilation.',
     ],
     verification: 'Live in production, serving hundreds of students and faculty members daily.',

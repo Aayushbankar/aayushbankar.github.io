@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 
-const posts = await getCollection('research');
+const posts = await getCollection('research', ({ data }) => !data.draft);
 const sortedPosts = posts.sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
@@ -87,7 +87,7 @@ const reproTracks = [
       '[+] Attaching probe to tracepoint fd... OK',
       '[*] Generating synthetic event stream: 1,000,000 tracepoint events...',
       '[+] Completed 1,000,000 events in 75.48s',
-      '[+] Single-Core Throughput: 13,247 EPS / core (0 packet drops recorded)',
+      '[+] Design target: 13,000+ EPS/core (illustrative simulation, not measured telemetry)',
       '[*] Pratt Parser evaluating 84 Sigma detection rules concurrently...',
       '[+] Mean rule evaluation latency: 14.2µs (p99 = 840µs)',
       '[*] Appending audit ledger to RFC 6962 BLAKE3 Merkle Tree...',
@@ -109,11 +109,11 @@ const reproTracks = [
       '[*] Running baseline strategy without friction: Raw Sharpe = 1.42',
       '[*] Injecting Almgren-Chriss nonlinear market impact (gamma=0.314)...',
       '[*] Deducting SEBI statutory friction (STT 0.10%, GST 18%, Exchange fees 0.00345%)...',
-      '[+] Slippage and friction impact: -42.8% on net P&L',
+      '[+] Statutory friction impact: -48.2% of momentum alpha (Sharpe 0.359 → 0.186)',
       '[*] Running Combinatorial Symmetric Cross-Validation (CSCV) with 16 sub-partitions...',
-      '[+] Deflated Sharpe Ratio (DSR): 0.73',
-      '[+] Out-of-sample performance decay: 12.4% (well within acceptable <15% threshold)',
-      '[SUCCESS] Strategy verified resistant to overfitting under institutional friction.',
+      '[+] Probability of Backtest Overfitting (133-config sweep): 60.0%',
+      '[*] Illustrative terminal simulation — headline results from QuantLab experiments (see Spec Sheet)',
+      '[*] End of illustrative simulation',
     ],
   },
 ];
@@ -519,7 +519,7 @@ const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
             <p class="text-[11px] text-bone-400 leading-snug">eBPF <code class="text-ember-300">BPF_MAP_TYPE_RINGBUF</code> zero-copy tracepoint polling for <code class="text-bone-200">sys_enter_execve</code>.</p>
           </div>
           <div class="mt-3 pt-2.5 border-t border-bone-50/10 font-mono text-[10px] text-emerald-400 font-semibold">
-            13,247 EPS / core
+            13,000+ EPS/core (design target)
           </div>
         </div>
 
@@ -573,7 +573,7 @@ const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
           <span class="text-ember-500 font-bold">$</span>
           <span class="text-bone-200">cargo bench --bench simd_ingest -- --verbose</span>
         </div>
-        <span class="chip chip-ember !text-[10px] shrink-0">13,247 EPS on HP EliteBook 840 G5</span>
+        <span class="chip chip-ember !text-[10px] shrink-0">13,000+ EPS (target) on HP EliteBook 840 G5</span>
       </div>
     </section>
 

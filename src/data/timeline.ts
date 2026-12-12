@@ -42,19 +42,19 @@ export const careerTimeline: TimelineMilestone[] = [
     organization: 'Govt. Polytechnic Gandhinagar',
     role: 'Lead Developer',
     summary:
-      'Architected and actively maintain the official web portal for the Information Technology department, serving 500+ daily active students and faculty.',
+      'Architected and actively maintain the official web portal for the Information Technology department, serving students and faculty across the department.',
     highlights: [
       'Self-hosted static and dynamic resources with sub-second page loads',
       'Zero-budget deployment running reliably for the entire campus cohort',
       'Maintained academic CPI of 8.60 / 10.0 in parallel with production development',
     ],
-    tags: ['500+ Active Users', 'Production Web', 'Architecture'],
+    tags: ['Department Portal', 'Production Web', 'Architecture'],
     type: 'professional',
     track: 'production',
     trackLabel: 'Campus & Production Track',
-    metric: { value: '500+', label: 'Daily Active Campus Peers' },
+    metric: { value: '500+', label: 'Students in the Department' },
     retrospective:
-      'When you are solely accountable to 500+ peers and professors, you cannot blame hosting providers. Designing for zero-budget self-hosted Linux taught me real operational discipline.',
+      'When you are solely accountable to department students and faculty, you cannot blame hosting providers. Designing for zero-budget self-hosted Linux taught me real operational discipline.',
   },
   {
     year: '2025',
@@ -128,7 +128,7 @@ export const careerTimeline: TimelineMilestone[] = [
     summary:
       'Cleared institutional screening for SIH 2026 with SPECTRE-PRISM log pre-processing engine, currently competing in national screening while preparing for B.E. lateral entry.',
     highlights: [
-      'Benchmarked Rust/eBPF ingestion at 13,247 EPS/core with RFC 6962 BLAKE3 Merkle proofs',
+      'Designed Rust/eBPF ingestion targeting 13,000+ EPS/core with RFC 6962 BLAKE3 Merkle proofs',
       'Active candidate for NTRO universal log pre-processing problem statement',
       'Preparing for DDCET lateral-entry examination into Bachelor of Engineering (B.E.)',
     ],
@@ -136,7 +136,7 @@ export const careerTimeline: TimelineMilestone[] = [
     type: 'professional',
     track: 'systems',
     trackLabel: 'High-Throughput Systems Track',
-    metric: { value: '13,247', label: 'EPS/core Sustained Ingestion' },
+    metric: { value: '13,000+', label: 'EPS/core Ingestion Design Target' },
     retrospective:
       'Translating research insights into high-throughput production Rust. Balancing SIH national competition, 8.60 academic CPI, and upcoming B.E. entrance exam.',
   },
@@ -162,7 +162,7 @@ export const technicalProgression = [
     phase: 'HIGH-THROUGHPUT SYSTEMS',
     skills: 'Rust · eBPF Tracepoints · Lock-Free Ring Buffers · SIMD AVX2 · BLAKE3 Merkle Trees',
     detail:
-      'Architected event ingestion engines capable of sustained 13,000+ events/sec per core with cryptographic tamper-evident audit transparency.',
+      'Architected event ingestion engines designed for 13,000+ events/sec per core (target) with cryptographic tamper-evident audit transparency.',
   },
   {
     level: '04',
