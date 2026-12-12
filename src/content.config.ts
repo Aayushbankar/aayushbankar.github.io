@@ -15,6 +15,7 @@ const research = defineCollection({
       'Android Internals',
       'Verifiable Systems',
       'AI Engineering',
+      'LLM Tooling',
     ]),
     tags: z.array(z.string()),
     cveId: z.string().optional(),

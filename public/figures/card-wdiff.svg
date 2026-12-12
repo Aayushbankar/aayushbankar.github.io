@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" width="580" height="250" role="img" aria-label="wdiff — LLM weight differential analyzer">
+<title>wdiff (weight-diff)</title>
+<defs>
+  <linearGradient id="wd-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0c0c0b"/><stop offset="1" stop-color="#141412"/>
+  </linearGradient>
+  <radialGradient id="wd-glow" cx="80%" cy="52%" r="55%">
+    <stop offset="0%" stop-color="#4a7a5c" stop-opacity="0.20"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="wd-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+    <path d="M26 0 V26 M0 26 H26" stroke="#1c1a14" stroke-width="1" fill="none"/>
+  </pattern>
+  <style>
+    .m { font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace; }
+    .t { font-size: 26px; fill: #ede8dc; font-weight: 700; }
+    .s { font-size: 12px; fill: #a8a29a; }
+    .chip { font-size: 9px; letter-spacing: 1.1px; fill: #8fce9e; }
+  </style>
+</defs>
+<rect x="1" y="1" width="578" height="248" rx="12" fill="url(#wd-bg)" stroke="#2a2a26"/>
+<rect x="1" y="1" width="578" height="248" rx="12" fill="url(#wd-grid)" opacity="0.55"/>
+<rect x="1" y="1" width="578" height="248" rx="12" fill="url(#wd-glow)"/>
+<text x="36" y="62" class="m t">wdiff</text>
+<text x="36" y="92" class="m s">git diff, but for neural-network weights</text>
+<text x="36" y="140" class="m chip">SAFETENSORS · GGUF · LORA · RMT · LOGIT LENS</text>
+<text x="36" y="168" class="m s">PyPI: weight-diff v0.3.0 · 235 tests passing · CPU-only</text>
+<text x="36" y="216" class="m s">pip install weight-diff</text>
+</svg>

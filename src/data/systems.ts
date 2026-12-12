@@ -350,32 +350,32 @@ export const allSystems: SystemProject[] = [
     },
     charts: [
       {
-        file: 'simulated_equity_curve.png',
+        file: 'simulated_equity_curve.webp',
         title: 'Simulated Equity Curve',
-        desc: 'SMA crossover strategy on NIFTY50 universe with full Almgren-Chriss impact and statutory costs.',
+        desc: 'Simulated equity curve from QuantLab experiments with full statutory costs and Almgren-Chriss impact.',
       },
       {
-        file: 'simulated_equity_drawdown.png',
+        file: 'simulated_equity_drawdown.webp',
         title: 'Drawdown Profile',
-        desc: 'Max drawdown analysis showing 23.4% peak-to-trough decline under market stress periods.',
+        desc: 'Drawdown profile under the full statutory cost stack (see QuantLab experiments for pinned figures).',
       },
       {
-        file: 'sharpe_comparison.png',
+        file: 'sharpe_comparison.webp',
         title: 'In-Sample vs OOS Sharpe',
         desc: 'Momentum Sharpe falls from 0.359 (gross) to 0.186 after statutory friction.',
       },
       {
-        file: 'cagr_sharpe_comparison.png',
+        file: 'cagr_sharpe_comparison.webp',
         title: 'CAGR vs Sharpe Ratio',
         desc: 'Comparison of 3 strategies under gross vs net performance; momentum survives friction while RSI collapses.',
       },
       {
-        file: 'market_impact_curve.png',
+        file: 'market_impact_curve.webp',
         title: 'Almgren-Chriss Impact Calibration',
         desc: 'Square-root market impact curve calibrated on National Stock Exchange tick volumes.',
       },
       {
-        file: 'monthly_heatmap.png',
+        file: 'monthly_heatmap.webp',
         title: 'Monthly Returns Distribution',
         desc: '5-year monthly return heatmap revealing regime changes and cost drag distribution shift.',
       },
@@ -790,6 +790,61 @@ export const allSystems: SystemProject[] = [
       'Engineered with aggressive caching to remain well inside free-tier API quotas.',
     ],
     verification: 'Monitors multiple real-world programming education channels with verified continuous execution.',
+  },
+  {
+    id: 'wdiff',
+    index: 'S–11',
+    name: 'wdiff (weight-diff)',
+    category: 'LLM Weight Differential Analyzer',
+    domain: 'Edge AI & Pipelines',
+    status: 'Published on PyPI v0.3.0',
+    badgeType: 'moss',
+    tagline: 'Git diff, but for neural-network weights — CPU-only, no forward passes',
+    description:
+      'Ultra-fast, memory-bounded CLI and interactive HTML forensics for LLM checkpoints (.safetensors, sharded indices, .gguf). Streams raw tensors on CPU to measure exact weight drift, separates true structural updates from SGD noise via Random Matrix Theory, and decodes promoted/suppressed concepts with a static logit lens — zero GPU, zero inference.',
+    overview:
+      'Published on PyPI as weight-diff (binary: wdiff), MIT licensed. Core engine streams tensors with heap bounded by the largest single tensor (~2×Tmax), dequantizes GGUF on the fly with RoPE GGML↔HF coordinate parity, and classifies each layer delta (rank-1 ablation, LoRA/DPO, sparse, full-rank continual, SGD noise). Deep mode adds randomized SVD with Marcenko–Pastur/Tracy–Widom signal-rank p-values (FDR-controlled), Grassmannian subspace angles, optimal-transport merging, persistent homology, causal/KL analysis, Riemannian geodesics, compressed-sensing sketching, and PELT/CUSUM changepoints. Supports virtual LoRA inspection (--lora), JSON pipeline output, and self-contained HTML reports.',
+    plateImage: '/figures/card-wdiff.svg',
+    benchmarks: [
+      {
+        label: 'PyPI Release',
+        value: 'v0.3.0',
+        detail: 'Published as weight-diff (MIT); GitHub release v0.3.0',
+      },
+      {
+        label: 'Test Suite',
+        value: '235/235 Passed',
+        detail: 'Full pytest suite green (verified 2026-12-12)',
+      },
+      {
+        label: 'Throughput',
+        value: '~50M params/s',
+        detail: 'Benchmarked to 4.2B-parameter models on consumer CPU',
+      },
+      {
+        label: 'Compute',
+        value: 'CPU-only',
+        detail: 'Zero GPU, zero forward passes (static logit lens)',
+      },
+    ],
+    specSheet: [
+      { key: 'Formats', value: 'safetensors / sharded index / GGUF (Q4_K_M, Q8_0 dequantized on the fly)' },
+      { key: 'Core Metrics', value: 'Relative Frobenius ΔF, cosine similarity, L∞ / L1 per tensor' },
+      { key: 'Deep Analysis (--deep)', value: 'Randomized SVD, Marcenko–Pastur edge with Tracy–Widom correction, FDR signal rank, Grassmannian angles, OT/TDA/causal/Riemannian modules' },
+      { key: 'Concept Decoding (--lens)', value: 'ΔW singular vectors projected through unembedding W_U — promoted/suppressed vocabulary, <70 MB RAM' },
+      { key: 'Memory Model', value: 'Heap ≈ 2 × largest tensor + O(1) (not total model size)' },
+      { key: 'Outputs', value: 'Rich TUI, JSON for pipelines, standalone interactive HTML report' },
+    ],
+    tech: ['Python', 'NumPy', 'SciPy', 'safetensors', 'gguf', 'Rich'],
+    repoUrl: 'https://github.com/Aayushbankar/wdiff',
+    liveUrl: 'https://pypi.org/project/weight-diff/',
+    articleSlug: 'wdiff-diff-llm-weights',
+    highlights: [
+      'Published and maintained on PyPI (weight-diff v0.3.0) with trusted-publishing CI.',
+      'Random-Matrix-Theory signal ranking with per-value p-values separates real updates from SGD noise.',
+      'Cross-format parity (safetensors ↔ GGUF incl. RoPE deinterleaving) with a memory-bounded streaming engine.',
+    ],
+    verification: '235/235 tests passing (pytest, 2026-12-12); benchmarked across SmolLM2, Qwen2.5, LFM3 and SD-VAE checkpoints on consumer CPU.',
   },
 ];
 

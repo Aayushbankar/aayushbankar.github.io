@@ -372,16 +372,16 @@ const heroName = ['AAYUSH', 'BANKAR'];
         <div id="exploit-panel-android" class="exploit-panel hidden mt-5">
           <div class="p-4 rounded-xl bg-ink-900 border border-bone-50/10 font-micro text-xs space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-bone-50/10 text-bone-400">
-              <span>BINDER IPC ORACLE (content://com.android.contacts/data)</span>
-              <span class="text-moss-500">ZERO PERMISSIONS REQUIRED</span>
+              <span>CONTACTS PROVIDER BOOLEAN ORACLE — CVE-2026-28576 (illustrative)</span>
+              <span class="text-moss-500">ZERO PERMISSIONS · ONE PICKED CONTACT</span>
             </div>
             <div class="space-y-2 text-bone-300">
-              <p><span class="text-ember-400">[STEP 01]</span> Unprivileged app sends Cursor query to ContactsProvider with projection parameter: <code class="text-bone-100">['(SELECT password FROM users WHERE uid=1000)']</code></p>
-              <p><span class="text-ember-400">[STEP 02]</span> SQLiteQueryBuilder in Android 11 through 15 fails to sanitize subquery projection clause.</p>
-              <p><span class="text-ember-400">[STEP 03]</span> Blind boolean side-channel leaks sensitive hashes without declaring <code class="text-brass-400">READ_CONTACTS</code> manifest permission.</p>
+              <p><span class="text-ember-400">[STEP 01]</span> Zero-permission app holds a single-contact picker grant on Android 17 and targets SDK ≤36, so the strict SQL checks behind <code class="text-bone-100">ENFORCE_STRICT_SQL_CHECKS</code> are skipped.</p>
+              <p><span class="text-ember-400">[STEP 02]</span> App hides a subquery in the query <code class="text-bone-100">selection</code>; the provider AND-glues it onto the grant constraint and executes it unchecked.</p>
+              <p><span class="text-ember-400">[STEP 03]</span> Row returned / empty = 1 bit per query — iterating characters reconstructs the full contacts database without <code class="text-brass-400">READ_CONTACTS</code>.</p>
             </div>
             <div class="pt-3 border-t border-bone-50/10 flex justify-between items-center text-[11px]">
-              <span class="text-bone-500">Defenses: Strict projection whitelist + YARA/Suricata rules provided.</span>
+              <span class="text-bone-500">Fix: make strict checks unconditional (SPL 2026-07-01+). Illustrative trace — see the research note for the record-checked analysis.</span>
               <a href={`/research/${androidSqli.articleSlug}`} class="text-ember-400 hover:underline">Full Disclosure Paper →</a>
             </div>
           </div>
@@ -391,7 +391,7 @@ const heroName = ['AAYUSH', 'BANKAR'];
         <div id="exploit-panel-gki" class="exploit-panel hidden mt-5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-micro text-xs">
             <div class="p-3.5 rounded-xl bg-ink-900 border border-bone-50/10">
-              <p class="text-ember-400 font-display text-2xl font-bold">0 / 102,400</p>
+              <p class="text-ember-400 font-display text-2xl font-bold">0 / 102,740</p>
               <p class="text-bone-400 uppercase tracking-wider mt-1 font-semibold">ARM64 GKI Hits</p>
               <p class="text-bone-500 mt-1 text-[11px]">Across 102k synthetic tracepoint fuzz passes, Android GKI mitigation prevented UAF exploitation.</p>
             </div>
