@@ -12,11 +12,11 @@ export interface GroundTruthFAQ {
 }
 
 export const collab = {
-  headline: 'Connect & Collaborate',
-  subheadline: 'Open for software engineering internships, junior systems roles, open research collaborations, and hackathons.',
+  headline: 'Internships, Research & Engineering',
+  subheadline: 'Available for Semester 6 / Summer 2026 systems & security internships, ML/LLM interpretability tooling, and empirical CVE reproduction.',
   availability: {
-    status: 'Open to Roles & Projects',
-    note: '18-year-old diploma student and AI-augmented systems builder based in Gandhinagar, Gujarat. Open for software engineering internships, junior systems/web roles, empirical security research collaborations, and hackathon teams.',
+    status: 'Open for Sem 6 Internships & Collabs',
+    note: 'Final-year Diploma IT candidate (CPI 8.60/10) in Gandhinagar, Gujarat. Proven track record across PyPI tooling (wdiff v0.4.4), Linux/Android CVE reproductions, and Rust/eBPF telemetry. Ready for internships, research collaborations, and systems engineering sprints.',
     location: 'Gandhinagar, Gujarat, India (IST / UTC+5:30)',
   },
   services: [
@@ -30,7 +30,7 @@ export const collab = {
         'Hermetic QEMU/KVM test harnesses and automated benchmark validation',
         'Direct, communicative collaboration across Git workflows and Linux environments',
       ],
-      timeline: 'Immediate & Summer 2026',
+      timeline: 'Sem 6 / Summer 2026',
     },
     {
       index: '02',

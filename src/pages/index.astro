@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import MonogramSeal from '../components/ui/MonogramSeal.astro';
+import WdiffLab from '../components/interactive/WdiffLab.astro';
 import { getCollection } from 'astro:content';
 
 import { profile } from '../data/profile';
@@ -12,12 +13,12 @@ import { collab } from '../data/collab';
 const posts = await getCollection('research', ({ data }) => !data.draft);
 const latestPosts = posts
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 4);
+  .slice(0, 5);
 
 const counts = [
   { k: String(allSystems.length), v: 'Systems shipped', href: '/systems' },
   { k: '02', v: 'Flagship CVE tracks', href: '#breakthroughs' },
-  { k: '04', v: 'Field notes with proof', href: '/research' },
+  { k: String(posts.length).padStart(2, '0'), v: 'Field notes with proof', href: '/research' },
   { k: '100%', v: 'Locally reproducible', href: '/about' },
 ];
 
@@ -37,8 +38,8 @@ const heroName = ['AAYUSH', 'BANKAR'];
 ---
 
 <BaseLayout
-  title="Aayush Bankar — AI-Augmented Systems Builder · Empirical Security Researcher"
-  description="18-year-old diploma student directing modern AI agent workflows to architect, scaffold, and empirically verify complex technical systems."
+  title="Aayush Bankar — Systems Security, Kernel CVEs & WeightDiff (wdiff v0.4.4)"
+  description="Systems security researcher & Diploma IT candidate (Sem 6, CPI 8.60/10). Creator of WeightDiff (wdiff v0.4.4 on PyPI, 290/290 tests), Linux/Android CVE reproductions, and Rust/eBPF engines."
 >
 
   <!-- ═══════════════════════════════════════════════════════════════
@@ -90,19 +91,20 @@ const heroName = ['AAYUSH', 'BANKAR'];
           </h1>
 
           <p class="font-display italic text-[clamp(1.3rem,2.4vw,1.9rem)] text-bone-50 mt-4 leading-tight hero-fade">
-            Directing AI agent workflows to architect systems, <em class="text-ember-400">proving every layer with code.</em>
+            Verifiable systems engineering — <em class="text-ember-400">from kernel memory to LLM weight matrices.</em>
           </p>
 
           <p class="lede mt-3 !max-w-2xl text-[14px] sm:text-base hero-fade">
-            18-year-old diploma student from Gandhinagar, Gujarat, directing modern AI agent workflows to architect, scaffold,
-            and empirically verify complex technical systems — grounded in OS fundamentals, QEMU/GDB testbenches, edge AI pipelines,
-            and high-craft UI. Scaffolding at AI speed, verified down to silicon truth.
+            Final-year Diploma IT candidate (Semester 6 · CPI 8.60/10) in Gandhinagar, Gujarat. Creator of{' '}
+            <strong class="text-bone-100 font-medium">WeightDiff (<code class="font-micro text-ember-400">wdiff v0.4.4</code> on PyPI)</strong>{' '}
+            and hermetic Linux/Android CVE reproductions — combining AI-directed velocity with reproducible empirical proof.
           </p>
 
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-3 mt-6 hero-fade">
             <a href="/systems" class="btn btn-primary">Explore All {allSystems.length} Systems →</a>
-            <a href="/research" class="btn btn-ghost">Vulnerability Field Notes (4) →</a>
+            <a href="#wdiff-lab" class="btn btn-ghost">Try wdiff Parameter Lab ↓</a>
+            <a href="/research" class="btn btn-ghost">Field Notes ({posts.length}) →</a>
             <a href="/research/ai-augmented-systems-engineering" class="btn btn-ghost !border-brass-500/40 !text-brass-300 hover:!text-bone-50">
               <span class="w-1.5 h-1.5 rounded-full bg-brass-400 animate-pulse"></span>
               Engineering Philosophy ↗
@@ -192,7 +194,7 @@ const heroName = ['AAYUSH', 'BANKAR'];
           Curated empirical evidence tracks. Each finding features hardware test logs, mitigation bypass analysis, and open source reproduction harnesses.
         </p>
         <a slot="action" href="/research" class="link-sweep font-micro text-xs tracking-[0.16em] uppercase mt-4 inline-block">
-          All 4 Field Notes ↗
+          All {posts.length} Field Notes ↗
         </a>
       </SectionHeading>
 
@@ -509,6 +511,9 @@ const heroName = ['AAYUSH', 'BANKAR'];
           ))}
         </div>
       </div>
+
+      <!-- Interactive WeightDiff Parameter Lab -->
+      <WdiffLab />
     </div>
   </section>
 
@@ -522,7 +527,7 @@ const heroName = ['AAYUSH', 'BANKAR'];
           Working technical breakdowns written as I verify — accompanied by reproducible artifacts, GDB scripts, and memory addresses.
         </p>
         <a slot="action" href="/research" class="link-sweep font-micro text-xs tracking-[0.16em] uppercase mt-4 inline-block">
-          All 4 Field Notes ↗
+          All {posts.length} Field Notes ↗
         </a>
       </SectionHeading>
 

@@ -15,8 +15,8 @@ export interface CompetencyGroup {
 export const profile = {
   name: 'Aayush Bankar',
   age: 18,
-  title: 'AI-Augmented Systems Builder · Empirical Security Researcher',
-  role: 'AI-Augmented Systems Builder & Researcher',
+  title: 'Systems Security Researcher · LLM Weight Auditing & Kernel Tooling',
+  role: 'Systems Security Researcher & AI-Augmented Systems Engineer',
   company: 'CypherMatrix (Research Collaborator)',
   location: 'Gandhinagar, Gujarat, India',
   timezone: 'Asia/Kolkata',
@@ -25,9 +25,9 @@ export const profile = {
   github: 'https://github.com/Aayushbankar',
   linkedin: 'https://www.linkedin.com/in/aayushbankar/',
 
-  tagline: '18-year-old diploma student directing AI agent workflows to architect, scaffold, and empirically verify complex systems.',
+  tagline: 'Shipping verifiable kernel CVE reproductions, Rust/eBPF engines, and RMT-grounded LLM weight auditing — tested on bare-metal & QEMU.',
   summary:
-    '18-year-old diploma student from Gandhinagar, Gujarat. Directing modern AI agent workflows to architect, scaffold, and empirically verify complex technical systems — grounded in OS fundamentals, QEMU/GDB testbenches, edge AI pipelines, and high-craft UI.',
+    'Diploma in IT candidate (Semester 6, CPI 8.60/10, DI06000011) based in Gandhinagar, Gujarat. Builder of WeightDiff (wdiff v0.4.4 on PyPI, 290/290 tests) and empirical Linux/Android CVE harnesses — combining AI-directed velocity with strict, reproducible verification.',
 
   domains: [
     {
@@ -41,9 +41,9 @@ export const profile = {
       tag: 'Rust · C · eBPF',
     },
     {
-      title: 'Edge AI & Audio',
-      desc: 'Engineering local, low-latency conversational speech stacks (VAD + Whisper + llama.cpp + Piper) over WebRTC.',
-      tag: 'Local AI · Audio',
+      title: 'Edge AI & Weight Auditing',
+      desc: 'CPU-only LLM checkpoint diffing via Rademacher sign-flip RMT (wdiff v0.4.4 on PyPI) plus local speech pipelines.',
+      tag: 'PyPI · RMT · GGUF',
     },
     {
       title: 'Quantitative Simulation',
@@ -56,9 +56,9 @@ export const profile = {
     institution: 'Government Polytechnic Gandhinagar',
     degree: 'Diploma in Information Technology',
     cpi: '8.60 / 10.0',
-    status: 'Final Year (Semester 6)',
+    status: 'Final Year (Semester 6 · DI06000011)',
     role: 'Lead Developer, Department Web Portal (itgpg.github.io, 500+ students)',
-    nextStep: 'DDCET lateral-entry preparation → B.E. (Bachelor of Engineering)',
+    nextStep: 'Semester 6 Systems/Security Internship · DDCET → B.E.',
   },
 
   sih: {

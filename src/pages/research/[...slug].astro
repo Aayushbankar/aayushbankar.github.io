@@ -34,6 +34,8 @@ const articleJsonLd = {
 <BaseLayout
   title={`${post.data.title} — Field Note by Aayush Bankar`}
   description={post.data.description}
+  keywords={(post.data.tags ?? []).join(', ')}
+  ogType="article"
   jsonLd={articleJsonLd}
 >
   <div class="wrap-wide pt-10 pb-28 sm:py-16">

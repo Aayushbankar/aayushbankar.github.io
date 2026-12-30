@@ -1,14 +1,16 @@
 ---
-title: "How to Diff Two LLM Checkpoints (safetensors vs GGUF) Without a GPU"
-description: "A practical guide to comparing a base model against a fine-tune, abliterated, merged, or quantized checkpoint at the weight level — exact drift, spectral signal vs SGD noise, and logit-lens concept decoding with wdiff (PyPI: weight-diff), no GPU and no forward passes required."
+title: "WeightDiff (wdiff v0.4.4): Diffing LLM Checkpoints (safetensors vs GGUF) Without a GPU"
+description: "How wdiff v0.4.4 compares LLM checkpoints on CPU with GGML↔HF RoPE parity (1.366 → 0.000), Rademacher sign-flip RMT null testing (40/40 → 0–1/40 Laplace false positives), and cross-domain structural diagnostics. Includes full 12-page paper & conference slides."
 publishDate: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-30
 category: "LLM Tooling"
-tags: ["LLM", "safetensors", "GGUF", "model diffing", "LoRA", "model merging", "interpretability", "wdiff", "weight-diff"]
+tags: ["LLM", "safetensors", "GGUF", "model diffing", "Random Matrix Theory", "LoRA", "interpretability", "wdiff", "weight-diff"]
 featured: true
 ---
 
-> **TL;DR:** Benchmarks (MMLU, GSM8K) tell you a fine-tune’s score changed; they don’t tell you *what mechanically changed inside the matrices*. If you have two checkpoints — base vs fine-tune, FP16 safetensors vs Q4 GGUF, or a base model plus a LoRA adapter — you can diff the raw weights on CPU: install `weight-diff` from PyPI (`pip install weight-diff`), run `wdiff modelA.safetensors modelB.gguf --deep --lens`, and read per-layer drift, whether the update is a surgical rank-1 edit or broad retraining, and which concepts the edit promoted or suppressed. No GPU, no inference.
+> **TL;DR:** Benchmarks (MMLU, GSM8K) tell you a fine-tune’s score changed; they don’t tell you *what mechanically changed inside the matrices*. With [`weight-diff` v0.4.4](https://pypi.org/project/weight-diff/) (`pip install weight-diff`), you can diff raw weights on CPU across `.safetensors` and `.gguf` checkpoints with exact RoPE layout parity (`1.366 → 0.000` relative error), separate structural updates from heavy-tailed or heteroscedastic noise via **Rademacher sign-flip RMT**, and project top directions through the static unembedding lens.
+>
+> **Research Artifacts (Dec 2026):** [Read the 12-Page Seminar Paper (PDF)](/papers/WeightDiff_v0.4.4_Paper.pdf) · [View the Conference Slides (PDF)](/papers/WeightDiff_v0.4.4_Conference_Slides.pdf) · [Try the Interactive Parameter Lab](/#wdiff-lab)
 
 ## The problem this solves
 
@@ -36,10 +38,11 @@ The CLI binary is `wdiff`; the package is `weight-diff`. Source and docs: [githu
 wdiff base.gguf uncensored.gguf --deep --lens
 ```
 
-- `--deep` enables spectral analysis: randomized SVD of each delta, with signal rank decided against the Marcenko–Pastur noise edge (finite-N Tracy–Widom corrections, per-value p-values with FDR control). That separation is the core trick — it distinguishes a real structural update from stochastic training noise that happens to have large norm.
-- `--lens` projects the top singular vector of each down-projection delta through the unembedding matrix. If a “remove refusal” edit worked by suppressing one direction, the suppressed tokens it surfaces are exactly the refusal vocabulary (`prohibited`, `unfortunately`, `impossible`, …). Zero forward passes; CPU only.
+- `--deep` runs randomized SVD on each 2-D matrix delta (`k=16` retained modes), computes **full-Frobenius top-1 energy** \(E_1 = \sigma_1^2 / \|\Delta W\|_F^2\) and **stable rank** \(r_s = \|\Delta W\|_F^2 / \sigma_1^2\), and calibrates the signal rank against a **Rademacher sign-flip RMT null** (`K=50` replicates, minimum p-value \(1/51 \approx 0.0196\)). Unlike closed-form Marčenko–Pastur (which produces `40/40` false positives under heavy-tailed Laplace noise) or entry-wise permutation (`20/20` false positives under row-scaled heteroscedastic noise), sign-flipping preserves marginal heavy tails and per-row/column variance profiles (`0–1/40` Laplace FPs, `0/20` heteroscedastic FPs).
+- `--cross-domain` adds `cross_domain.py` diagnostics: **Frobenius cosine alignment** between update deltas, **magnitude-normalized delta** \(|\Delta W_{ij}| / (|W_{ij}| + \varepsilon)\), **per-neuron displacement**, and **MAD uncertainty thresholding**.
+- `--lens` projects the top singular vector of down-projection deltas through the unembedding matrix \(W_U\) to surface promoted/suppressed vocabulary tokens on CPU with zero forward passes.
 
-Each layer is auto-classified — `Surgical Rank-1 Ablation`, `Low-Rank Adapter (LoRA/DPO)`, `Sparse Update`, `Full-Rank Continual Learning`, `Stochastic SGD Noise`, `Small-SV Signal`, or `Unmodified` — so a quick scan of badges usually answers “was this really retrained, or just edited?”.
+Each layer receives a **heuristic structural label** — `Unmodified`, `Sparse Delta` (`≥35%` zeros), `Rank-1-Dominant`, `No Detected Signal`, `Low-Rank-Dominant` (`2 ≤ k ≤ 64` and `r_s ≤ 40`), or `Distributed Spectral` — reflecting matrix geometry rather than claiming training provenance.
 
 ## Workflow 2 — FP16 safetensors vs quantized GGUF
 
@@ -61,19 +64,20 @@ For pipeline use, `--json` streams machine-readable metrics, and `--report repor
 
 ## Honest limits
 
-- Both checkpoints must share architecture/tensor naming after canonicalisation; genuinely different architectures need alignment/merging tools first.
-- “Signal vs noise” is a statistical decision (Marcenko–Pastur + Tracy–Widom) — borderline layers deserve a look at the p-values, not just the badge.
-- Weight diffing explains *what changed mechanically*, not behaviour. Pair it with evals (and the logit-lens concepts) before concluding a model is safe/unsafe — a rank-1 badge plus suppressed refusal tokens is evidence, not proof.
+- Both checkpoints must share tensor topology after canonicalisation; cross-architecture comparisons require separate structural metrics rather than direct element-wise subtraction.
+- **Sign-flip null calibration vs. full FWER:** With `K=50` replicates, resolution is bounded at `p ≥ 1/51 ≈ 0.0196`, and a single-step max-statistic test still yields `0–1/40` (`0–2.5%`) detections under Laplace noise.
+- **Structural pattern ≠ provenance:** A rank-1-dominant or low-rank-dominant badge characterizes the *weight-space geometry*, not proof of how the checkpoint was trained. Real-model `Q4_K_M` diffs also include quantization differences unless paired with matched FP16/BF16 controls.
+- Weight diffing explains *what changed mechanically*, not behavioral safety. Pair structural inspection with dedicated behavioral evaluations before drawing alignment conclusions.
 
 ## Try it on your own pair of models
 
 ```bash
 pip install weight-diff
-wdiff modelA.safetensors modelB.safetensors --deep --lens --report diff_report.html
+wdiff modelA.safetensors modelB.safetensors --deep --cross-domain --lens --report diff_report.html
 ```
 
-235 automated tests cover the readers, metrics, spectral/RMT analysis, logit lens, and report generation in the repository. Contributions and issues welcome on [GitHub](https://github.com/Aayushbankar/wdiff).
+**290/290 automated tests** (`pytest`, `ruff` clean) cover the readers, RoPE parity, full-Frobenius spectral metrics, Rademacher sign-flip RMT, cross-domain diagnostics, logit lens, and HTML report generation in `v0.4.4`. Contributions and issues welcome on [GitHub](https://github.com/Aayushbankar/wdiff).
 
 ---
 
-*Cross-references: [PyPI: weight-diff](https://pypi.org/project/weight-diff/) · [GitHub: wdiff](https://github.com/Aayushbankar/wdiff) · [Systems spec sheet](/systems/wdiff) · [AI-Augmented Systems Engineering](/research/ai-augmented-systems-engineering)*
+*Cross-references: [12-Page Paper (PDF)](/papers/WeightDiff_v0.4.4_Paper.pdf) · [Conference Slides (PDF)](/papers/WeightDiff_v0.4.4_Conference_Slides.pdf) · [Interactive Lab](/#wdiff-lab) · [PyPI: weight-diff](https://pypi.org/project/weight-diff/) · [GitHub: wdiff](https://github.com/Aayushbankar/wdiff) · [Systems spec sheet](/systems/wdiff)*

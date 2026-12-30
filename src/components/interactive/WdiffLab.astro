@@ -1,0 +1,474 @@
+---
+// Interactive WeightDiff (wdiff v0.4.4) Parameter Lab
+// Lets visitors experiment with RoPE parity alignment, RMT null detectors
+// under heavy-tailed / heteroscedastic noise, and structural taxonomy thresholds.
+---
+
+<section
+  id="wdiff-lab"
+  data-wdiff-lab
+  aria-labelledby="wdiff-lab-heading"
+  class="card card-glare bg-ink-950/90 border border-bone-50/15 rounded-2xl overflow-hidden mt-8 scroll-mt-24"
+>
+  <!-- Top telemetry bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-bone-50/10 bg-ink-900/80">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2 h-2 rounded-full bg-ember-500 animate-pulse"></span>
+      <span class="font-micro text-[11px] uppercase tracking-[0.18em] text-ember-400 font-semibold">
+        Interactive Lab · wdiff v0.4.4
+      </span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 font-micro text-[11px] text-bone-400">
+      <span>290/290 tests passing</span>
+      <span class="text-bone-600">|</span>
+      <a
+        href="/papers/WeightDiff_v0.4.4_Paper.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-bone-100 hover:text-ember-400 underline underline-offset-4 decoration-bone-600 transition-colors"
+      >
+        Paper PDF ↗
+      </a>
+      <a
+        href="/papers/WeightDiff_v0.4.4_Conference_Slides.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-bone-100 hover:text-ember-400 underline underline-offset-4 decoration-bone-600 transition-colors"
+      >
+        Slides PDF ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+    <!-- Left column: Controls -->
+    <div class="lg:col-span-5 space-y-5">
+      <div>
+        <h4 id="wdiff-lab-heading" class="font-display text-xl sm:text-2xl text-bone-50 leading-snug">
+          Test the WeightDiff Failure Modes Live
+        </h4>
+        <p class="text-xs sm:text-sm text-bone-400 mt-1.5 leading-relaxed">
+          Tweak three parameters from our Dec 2026 paper to see why naive checkpoint diffs fail and how{' '}
+          <code class="font-micro text-ember-400">wdiff</code> isolates true structural updates.
+        </p>
+      </div>
+
+      <!-- Control 1: RoPE Layout Alignment -->
+      <div class="p-3.5 border border-bone-50/10 bg-ink-900/70 rounded-xl space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-micro text-[11px] uppercase tracking-wider text-bone-200">
+            1. Cross-Format RoPE Layout
+          </span>
+          <span class="font-micro text-[10px] text-bone-500">HF ↔ GGUF</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2" role="group" aria-label="RoPE Layout Alignment">
+          <button
+            type="button"
+            data-rope-mode="raw"
+            class="px-2.5 py-2 text-left font-micro text-xs border border-bone-50/15 bg-ink-950 text-bone-300 hover:border-ember-400 transition-colors rounded-lg cursor-pointer"
+            aria-pressed="false"
+          >
+            Raw Dequant
+          </button>
+          <button
+            type="button"
+            data-rope-mode="aligned"
+            class="px-2.5 py-2 text-left font-micro text-xs border border-ember-400 bg-ember-500/15 text-bone-50 transition-colors rounded-lg cursor-pointer"
+            aria-pressed="true"
+          >
+            RoPE-Aligned
+          </button>
+        </div>
+        <p class="text-[11px] text-bone-400 leading-relaxed" data-rope-note>
+          GGUF interleaves Q/K rotary pairs while HuggingFace stores split halves. Alignment removes pure indexing artifacts.
+        </p>
+      </div>
+
+      <!-- Control 2: Noise Regime + Null Detector -->
+      <div class="p-3.5 border border-bone-50/10 bg-ink-900/70 rounded-xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-micro text-[11px] uppercase tracking-wider text-bone-200">
+            2. Noise Regime &amp; RMT Detector
+          </span>
+          <span class="font-micro text-[10px] text-bone-500">K = 50 nulls</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="wdiff-noise-select" class="block font-micro text-[10px] uppercase tracking-wider text-bone-400">
+            Matrix Noise Distribution
+          </label>
+          <select
+            id="wdiff-noise-select"
+            data-noise-select
+            class="w-full px-2.5 py-1.5 font-micro text-xs bg-ink-950 border border-bone-50/15 text-bone-50 rounded-lg focus:outline-none focus:border-ember-400"
+          >
+            <option value="gaussian">Isotropic Gaussian Null (40 trials)</option>
+            <option value="laplace" selected>Heavy-Tailed Laplace Null (40 trials)</option>
+            <option value="hetero">Heteroscedastic Row-Scaled Null (20 trials)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block font-micro text-[10px] uppercase tracking-wider text-bone-400">
+            Spectral Thresholding Method
+          </span>
+          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="RMT Null Detector">
+            <button
+              type="button"
+              data-detector="mp"
+              class="px-2 py-1.5 font-micro text-[11px] border border-bone-50/15 bg-ink-950 text-bone-300 hover:border-ember-400 transition-colors rounded-lg cursor-pointer"
+              aria-pressed="false"
+            >
+              Closed MP
+            </button>
+            <button
+              type="button"
+              data-detector="entry_perm"
+              class="px-2 py-1.5 font-micro text-[11px] border border-bone-50/15 bg-ink-950 text-bone-300 hover:border-ember-400 transition-colors rounded-lg cursor-pointer"
+              aria-pressed="false"
+            >
+              Entry Perm
+            </button>
+            <button
+              type="button"
+              data-detector="sign_flip"
+              class="px-2 py-1.5 font-micro text-[11px] border border-ember-400 bg-ember-500/15 text-bone-50 transition-colors rounded-lg cursor-pointer"
+              aria-pressed="true"
+            >
+              Sign-Flip
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control 3: Injected Signal Strength / Rank -->
+      <div class="p-3.5 border border-bone-50/10 bg-ink-900/70 rounded-xl space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="wdiff-signal-slider" class="font-micro text-[11px] uppercase tracking-wider text-bone-200">
+            3. Update Structure Preset
+          </label>
+          <span class="font-micro text-xs text-ember-400" data-signal-label>Rank-1 Spike (σ₁ = 8.2)</span>
+        </div>
+        <input
+          id="wdiff-signal-slider"
+          data-signal-slider
+          type="range"
+          min="0"
+          max="4"
+          step="1"
+          value="2"
+          class="w-full accent-ember-400 cursor-pointer"
+        />
+        <div class="flex justify-between font-micro text-[10px] text-bone-500">
+          <span>Null</span>
+          <span>Sparse 42%</span>
+          <span>Rank-1</span>
+          <span>LoRA r=8</span>
+          <span>Dense rₛ=54</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: Live Diagnostic Output + Spectrum SVG -->
+    <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+      <!-- Readout Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3 border border-bone-50/10 bg-ink-900/75 rounded-xl">
+          <div class="font-micro text-[10px] uppercase tracking-wider text-bone-500">RoPE Rel. Error</div>
+          <div class="font-micro text-lg sm:text-xl font-semibold text-bone-50 mt-1" data-out-rope>0.000</div>
+          <div class="font-micro text-[10px] text-bone-400 mt-0.5" data-out-rope-sub>Parity verified</div>
+        </div>
+        <div class="p-3 border border-bone-50/10 bg-ink-900/75 rounded-xl">
+          <div class="font-micro text-[10px] uppercase tracking-wider text-bone-500">Null False Pos.</div>
+          <div class="font-micro text-lg sm:text-xl font-semibold text-moss-400 mt-1" data-out-fp>0–1 / 40</div>
+          <div class="font-micro text-[10px] text-bone-400 mt-0.5" data-out-fp-sub>Calibrated null</div>
+        </div>
+        <div class="p-3 border border-bone-50/10 bg-ink-900/75 rounded-xl">
+          <div class="font-micro text-[10px] uppercase tracking-wider text-bone-500">Signal Rank / rₛ</div>
+          <div class="font-micro text-lg sm:text-xl font-semibold text-bone-50 mt-1" data-out-rank>1 / 1.18</div>
+          <div class="font-micro text-[10px] text-bone-400 mt-0.5" data-out-e1>E₁ = 84.7%</div>
+        </div>
+        <div class="p-3 border border-bone-50/10 bg-ink-900/75 rounded-xl">
+          <div class="font-micro text-[10px] uppercase tracking-wider text-bone-500">Taxonomy Badge</div>
+          <div class="font-micro text-xs sm:text-sm font-semibold text-ember-400 mt-1.5 leading-tight" data-out-badge>
+            RANK-1-DOMINANT
+          </div>
+          <div class="font-micro text-[10px] text-bone-400 mt-0.5" data-out-rule>Rule 3 · k=1</div>
+        </div>
+      </div>
+
+      <!-- Live Singular Value Spectrum SVG -->
+      <div class="border border-bone-50/10 bg-ink-900/50 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-micro text-[11px] uppercase tracking-wider text-bone-200">
+            Simulated Singular Spectrum (Top 16 Modes vs Null Cutoff)
+          </span>
+          <span class="font-micro text-[10px] text-bone-400" data-out-cutoff>
+            Null Max-Edge τ ≈ 2.85 (p ≥ 1/51 ≈ 0.0196)
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 560 155"
+          class="w-full h-auto block"
+          role="img"
+          aria-label="Singular value spectrum chart comparing top 16 modes against the RMT null threshold"
+          data-spectrum-svg
+        >
+          <!-- Baseline grid -->
+          <line x1="36" y1="128" x2="544" y2="128" stroke="#2e2d29" stroke-width="1" />
+          <line x1="36" y1="88" x2="544" y2="88" stroke="#1e1d1a" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="36" y1="48" x2="544" y2="48" stroke="#1e1d1a" stroke-width="1" stroke-dasharray="3 3" />
+          <text x="8" y="131" fill="#8b877d" font-family="monospace" font-size="9">0</text>
+          <text x="8" y="91" fill="#8b877d" font-family="monospace" font-size="9">4</text>
+          <text x="8" y="51" fill="#8b877d" font-family="monospace" font-size="9">8</text>
+
+          <!-- Threshold line (updated by JS) -->
+          <line
+            data-threshold-line
+            x1="36"
+            y1="96"
+            x2="544"
+            y2="96"
+            stroke="#e09f3e"
+            stroke-width="1.5"
+            stroke-dasharray="5 4"
+          />
+          <text data-threshold-text x="415" y="90" fill="#e09f3e" font-family="monospace" font-size="9.5">
+            Null edge τ
+          </text>
+
+          <!-- 16 bars populated/updated by JS -->
+          <g data-bars-group></g>
+        </svg>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-bone-50/10 text-[11px] text-bone-300">
+          <p class="leading-relaxed" data-out-explanation>
+            <strong>Observation:</strong> Rademacher sign-flip preserves row/column variance profiles and heavy tails while testing rank-1 signal against the empirical null edge.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const SIGNAL_PRESETS = [
+      {
+        label: 'No Signal (Pure Null)',
+        badge: 'NO DETECTED SIGNAL',
+        rule: 'Rule 4 · k=0',
+        rank: '0 / 28.4',
+        e1: 'E₁ = 6.2%',
+        sv: [2.1, 2.0, 1.9, 1.85, 1.8, 1.75, 1.7, 1.65, 1.6, 1.55, 1.5, 1.45, 1.4, 1.35, 1.3, 1.25],
+      },
+      {
+        label: 'Sparse Mask (42% zeros)',
+        badge: 'SPARSE DELTA',
+        rule: 'Rule 2 · ≥35% zeros',
+        rank: '4 / 9.6',
+        e1: 'E₁ = 19.4%',
+        sv: [4.2, 3.6, 3.1, 2.9, 2.0, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.35, 1.3, 1.25, 1.2, 1.15],
+      },
+      {
+        label: 'Rank-1 Spike (σ₁ = 8.2)',
+        badge: 'RANK-1-DOMINANT',
+        rule: 'Rule 3 · k=1',
+        rank: '1 / 1.18',
+        e1: 'E₁ = 84.7%',
+        sv: [8.2, 2.1, 1.95, 1.88, 1.8, 1.74, 1.68, 1.62, 1.55, 1.5, 1.45, 1.4, 1.35, 1.3, 1.25, 1.2],
+      },
+      {
+        label: 'Low-Rank Adapter (r = 8)',
+        badge: 'LOW-RANK-DOMINANT',
+        rule: 'Rule 5 · 2≤k≤64, rₛ≤40',
+        rank: '8 / 7.92',
+        e1: 'E₁ = 16.8%',
+        sv: [5.4, 5.1, 4.9, 4.7, 4.5, 4.3, 4.0, 3.8, 2.0, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.3],
+      },
+      {
+        label: 'Dense Update (rₛ = 54.0)',
+        badge: 'DISTRIBUTED SPECTRAL',
+        rule: 'Rule 6 · rₛ > 40',
+        rank: '16+ / 54.0',
+        e1: 'E₁ = 4.9%',
+        sv: [4.8, 4.6, 4.4, 4.2, 4.1, 3.9, 3.8, 3.7, 3.6, 3.5, 3.4, 3.3, 3.2, 3.1, 3.0, 2.9],
+      },
+    ];
+
+    const NOISE_MATRIX = {
+      gaussian: {
+        mp: { fp: '0 / 300', sub: 'Isotropic MP valid', cutoff: 2.35, note: 'Under isotropic Gaussian noise, closed-form Marčenko–Pastur matches the bulk edge.' },
+        entry_perm: { fp: '0 / 40', sub: 'Exchangeable entries', cutoff: 2.38, note: 'Entry-wise permutation matches closed-form MP under i.i.d. Gaussian entries.' },
+        sign_flip: { fp: '0 / 40', sub: 'Exact symmetry', cutoff: 2.40, note: 'Rademacher sign-flip preserves zero-mean symmetry with 0/40 false positives.' },
+      },
+      laplace: {
+        mp: { fp: '40 / 40', sub: 'Heavy-tail failure', cutoff: 2.25, note: 'Closed-form MP severely underestimates heavy-tailed spectral edges (40/40 false positives).' },
+        entry_perm: { fp: '3 / 40', sub: '7.5% at K=50', cutoff: 3.15, note: 'Entry-wise permutation captures marginal heavy tails, cutting false positives from 40/40 to 3/40.' },
+        sign_flip: { fp: '0–1 / 40', sub: '0–2.5% FPs', cutoff: 3.25, note: 'Rademacher sign-flip preserves heavy-tailed marginal structure, holding false positives to 0–1/40.' },
+      },
+      hetero: {
+        mp: { fp: '20 / 20', sub: 'Scale mismatch', cutoff: 2.30, note: 'Closed-form MP assumes uniform variance and triggers false positives on row-scaled matrices.' },
+        entry_perm: { fp: '20 / 20', sub: 'Breaks row scale', cutoff: 2.55, note: 'Entry-wise permutation destroys row/column heteroscedasticity (20/20 false positives).' },
+        sign_flip: { fp: '0 / 20', sub: 'Preserves row/col scale', cutoff: 4.10, note: 'Sign-flipping (±1) leaves |ΔW_ij| intact, preserving row & column variance profiles (0/20 FPs).' },
+      },
+    };
+
+    function initLab(root) {
+      if (!root || root.dataset.labBound === '1') return;
+      root.dataset.labBound = '1';
+
+      const state = {
+        rope: 'aligned',
+        noise: 'laplace',
+        detector: 'sign_flip',
+        signalIdx: 2,
+      };
+
+      const ropeBtns = root.querySelectorAll('[data-rope-mode]');
+      const detectorBtns = root.querySelectorAll('[data-detector]');
+      const noiseSelect = root.querySelector('[data-noise-select]');
+      const signalSlider = root.querySelector('[data-signal-slider]');
+
+      const outRope = root.querySelector('[data-out-rope]');
+      const outRopeSub = root.querySelector('[data-out-rope-sub]');
+      const outFp = root.querySelector('[data-out-fp]');
+      const outFpSub = root.querySelector('[data-out-fp-sub]');
+      const outRank = root.querySelector('[data-out-rank]');
+      const outE1 = root.querySelector('[data-out-e1]');
+      const outBadge = root.querySelector('[data-out-badge]');
+      const outRule = root.querySelector('[data-out-rule]');
+      const outSignalLabel = root.querySelector('[data-signal-label]');
+      const outCutoff = root.querySelector('[data-out-cutoff]');
+      const outExplanation = root.querySelector('[data-out-explanation]');
+      const thresholdLine = root.querySelector('[data-threshold-line]');
+      const thresholdText = root.querySelector('[data-threshold-text]');
+      const barsGroup = root.querySelector('[data-bars-group]');
+
+      function render() {
+        const preset = SIGNAL_PRESETS[state.signalIdx] || SIGNAL_PRESETS[2];
+        const noiseInfo = NOISE_MATRIX[state.noise][state.detector];
+
+        // RoPE outputs
+        if (state.rope === 'raw') {
+          outRope.textContent = '1.366';
+          outRope.className = 'font-micro text-lg sm:text-xl font-semibold text-ember-400 mt-1';
+          outRopeSub.textContent = 'False RoPE layout mismatch!';
+        } else {
+          outRope.textContent = '0.000';
+          outRope.className = 'font-micro text-lg sm:text-xl font-semibold text-moss-400 mt-1';
+          outRopeSub.textContent = 'Exact float32 parity';
+        }
+
+        // False positive outputs
+        outFp.textContent = noiseInfo.fp;
+        const badFp = noiseInfo.fp.startsWith('40') || noiseInfo.fp.startsWith('20');
+        outFp.className = `font-micro text-lg sm:text-xl font-semibold mt-1 ${badFp ? 'text-ember-400' : 'text-moss-400'}`;
+        outFpSub.textContent = noiseInfo.sub;
+
+        // Signal & Taxonomy outputs
+        outSignalLabel.textContent = preset.label;
+        outRank.textContent = preset.rank;
+        outE1.textContent = preset.e1;
+        outBadge.textContent = state.rope === 'raw' ? 'FALSE_POSITIVE_DRIFT' : preset.badge;
+        outRule.textContent = state.rope === 'raw' ? 'Layout mismatch masks signal' : preset.rule;
+        outCutoff.textContent = `Null Cutoff τ ≈ ${noiseInfo.cutoff.toFixed(2)} (p ≥ 1/51 ≈ 0.0196)`;
+        outExplanation.innerHTML = `<strong>Observation:</strong> ${
+          state.rope === 'raw'
+            ? 'Unaligned GGUF vs HF Q/K weights inflate relative Frobenius error to 1.366 even on identical weights. Enable RoPE-Aligned to restore 0.000 parity.'
+            : noiseInfo.note
+        }`;
+
+        // Button states
+        ropeBtns.forEach((btn) => {
+          const active = btn.dataset.ropeMode === state.rope;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'px-2.5 py-2 text-left font-micro text-xs border border-ember-400 bg-ember-500/15 text-bone-50 transition-colors rounded-lg cursor-pointer'
+            : 'px-2.5 py-2 text-left font-micro text-xs border border-bone-50/15 bg-ink-950 text-bone-300 hover:border-ember-400 transition-colors rounded-lg cursor-pointer';
+        });
+
+        detectorBtns.forEach((btn) => {
+          const active = btn.dataset.detector === state.detector;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'px-2 py-1.5 font-micro text-[11px] border border-ember-400 bg-ember-500/15 text-bone-50 transition-colors rounded-lg cursor-pointer'
+            : 'px-2 py-1.5 font-micro text-[11px] border border-bone-50/15 bg-ink-950 text-bone-300 hover:border-ember-400 transition-colors rounded-lg cursor-pointer';
+        });
+
+        // Update SVG chart (y: 128 baseline, max val ~ 9.5 -> height 95px)
+        const maxVal = 9.5;
+        const baseY = 128;
+        const scale = 95 / maxVal;
+        const cutoffY = Math.max(24, baseY - noiseInfo.cutoff * scale);
+        thresholdLine.setAttribute('y1', cutoffY.toFixed(1));
+        thresholdLine.setAttribute('y2', cutoffY.toFixed(1));
+        thresholdText.setAttribute('y', (cutoffY - 5).toFixed(1));
+        thresholdText.textContent = `τ ≈ ${noiseInfo.cutoff.toFixed(2)}`;
+
+        const svList = state.rope === 'raw'
+          ? preset.sv.map((v, i) => (i < 6 ? v + 2.8 : v + 1.4))
+          : preset.sv;
+
+        barsGroup.innerHTML = svList
+          .map((val, idx) => {
+            const clamped = Math.min(maxVal, val);
+            const h = Math.max(4, clamped * scale);
+            const x = 42 + idx * 31;
+            const y = baseY - h;
+            const above = val > noiseInfo.cutoff;
+            const fill = state.rope === 'raw'
+              ? '#fb7185'
+              : above
+                ? '#f59e0b'
+                : '#44403c';
+            return `<rect x="${x}" y="${y.toFixed(1)}" width="21" height="${h.toFixed(1)}" rx="1.5" fill="${fill}" />
+                    <text x="${x + 10.5}" y="143" text-anchor="middle" fill="#78716c" font-family="monospace" font-size="8.5">${idx + 1}</text>`;
+          })
+          .join('');
+      }
+
+      ropeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.rope = btn.dataset.ropeMode;
+          render();
+        });
+      });
+
+      detectorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.detector = btn.dataset.detector;
+          render();
+        });
+      });
+
+      if (noiseSelect) {
+        noiseSelect.addEventListener('change', () => {
+          state.noise = noiseSelect.value;
+          render();
+        });
+      }
+
+      if (signalSlider) {
+        signalSlider.addEventListener('input', () => {
+          state.signalIdx = Number(signalSlider.value);
+          render();
+        });
+      }
+
+      render();
+    }
+
+    function bootAllLabs() {
+      document.querySelectorAll('[data-wdiff-lab]').forEach(initLab);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootAllLabs);
+    } else {
+      bootAllLabs();
+    }
+    document.addEventListener('astro:page-load', bootAllLabs);
+  })();
+</script>

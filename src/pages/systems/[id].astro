@@ -30,11 +30,22 @@ const badgeClass =
       : system.badgeType === 'moss'
         ? 'chip !border-moss-500/50 !text-moss-400 !bg-moss-500/10'
         : 'chip';
+const systemJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: system.name,
+  description: system.description,
+  codeRepository: system.repoUrl,
+  programmingLanguage: system.tech,
+  author: { '@type': 'Person', name: 'Aayush Bankar', url: 'https://aayushbankar.github.io/about' },
+};
 ---
 
 <BaseLayout
   title={`${system.name} — Technical Spec Sheet & Architecture — Aayush Bankar`}
   description={system.description}
+  keywords={`${system.name}, ${system.category}, ${system.tech.join(', ')}, Aayush Bankar`}
+  jsonLd={systemJsonLd}
 >
   <div class="wrap-wide pt-10 pb-28 sm:py-16">
     <!-- Breadcrumb & Back Navigation -->

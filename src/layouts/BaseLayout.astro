@@ -11,13 +11,19 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  keywords?: string;
+  ogType?: 'website' | 'article';
+  robots?: string;
   jsonLd?: Record<string, unknown>;
 }
 
 const {
-  title = 'Aayush Bankar — Systems Security & Low-Level Engineering',
-  description = 'Systems security research, Linux kernel & Android vulnerabilities, and high-performance verifiable architectures.',
+  title = 'Aayush Bankar — Systems Security, Kernel CVEs & LLM Weight Auditing',
+  description = 'Systems security researcher & Diploma IT candidate (Sem 6). Author of WeightDiff (wdiff v0.4.4, PyPI), Linux/Android CVE reproductions (CVE-2026-46242, CVE-2026-28576), and Rust/eBPF engines.',
   image = '/og.png',
+  keywords = 'Aayush Bankar, WeightDiff, wdiff, weight-diff, LLM weight diffing, Random Matrix Theory, RMT sign-flip, CVE-2026-46242, CVE-2026-28576, Linux kernel security, Android security, Rust eBPF, Systems Security Internship',
+  ogType = 'website',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,10 +35,11 @@ const siteJsonLd = {
       name: 'Aayush Bankar',
       url: 'https://aayushbankar.github.io/',
       email: 'aayushbankar42@gmail.com',
-      jobTitle: 'AI-Augmented Systems Builder & Security Researcher',
+      jobTitle: 'Systems Security Researcher & AI-Augmented Systems Engineer (Sem 6 Intern Candidate)',
+      knowsAbout: ['Linux Kernel Security', 'Android Security', 'LLM Weight Analysis', 'Random Matrix Theory', 'Rust', 'eBPF', 'Python'],
       address: { '@type': 'PostalAddress', addressLocality: 'Gandhinagar', addressRegion: 'Gujarat', addressCountry: 'IN' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Government Polytechnic Gandhinagar' },
-      sameAs: ['https://github.com/Aayushbankar', 'https://www.linkedin.com/in/aayushbankar/'],
+      sameAs: ['https://github.com/Aayushbankar', 'https://www.linkedin.com/in/aayushbankar/', 'https://pypi.org/project/weight-diff/'],
     },
     {
       '@type': 'WebSite',
@@ -59,21 +66,24 @@ const siteJsonLd = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content={robots} />
     <meta name="author" content="Aayush Bankar" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Aayush Bankar — Systems Security & ML Tooling" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
 
     <meta name="theme-color" content="#0c0c0b" />
     <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />

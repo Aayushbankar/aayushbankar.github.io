@@ -14,6 +14,7 @@
 - [Dissecting Bad Epoll (CVE-2026-46242)](https://aayushbankar.github.io/research/cve-2026-46242-bad-epoll/): Linux kernel epoll use-after-free teardown; Tier 1 x86_64 reproduction on Linux 6.12.67 and Tier 2 Android GKI 6.1.23 (deliberately backported-vulnerable build) DoS-only audit, 0/102,740 natural hits
 - [CVE-2026-28576: Android Contacts Provider SQL Injection — the targetSdk Gate Explained](https://aayushbankar.github.io/research/cve-2026-28576-android-contacts-sqli/): Android 17 ENFORCE_STRICT_SQL_CHECKS targetSdk-gate bypass, boolean-oracle extraction via a single-contact picker grant; CVE-2026-28576 / GHSA-ph86-9mcx-3p6r, cross-checked against cve.org
 - [SPECTRE-PRISM: 5-Plane High-Throughput Log Platform](https://aayushbankar.github.io/research/spectre-prism-log-engine/): Rust/eBPF log processing architecture for SIH 2026 (NTRO PS-26156); 13,000+ EPS/core is a design target, kernel-side Sigma evaluation measured at 2.56M evals/s
+- [How to Diff Two LLM Checkpoints (wdiff v0.4.4)](https://aayushbankar.github.io/research/wdiff-diff-llm-weights/): CPU-only LLM checkpoint diffing with RoPE parity (1.366 -> 0.000), Rademacher sign-flip RMT null testing (40/40 -> 0-1/40 Laplace false positives), cross-domain diagnostics, and 12-page paper (/papers/WeightDiff_v0.4.4_Paper.pdf)
 - [AI-Augmented Systems Engineering](https://aayushbankar.github.io/research/ai-augmented-systems-engineering/): 5-phase empirical methodology for directing AI agents in vulnerability research with verification ledgers
 
 ## Systems
@@ -21,7 +22,7 @@
 - [Systems index](https://aayushbankar.github.io/systems/): all documented systems and spec sheets
 - SPECTRE-PRISM — Rust/eBPF log and detection engine (SIH 2026, NTRO PS-26156); kernel-side benchmarks: 2,557,939 Sigma evals/s, 5.2 MB RSS, 16/16 tests
 - QuantLab (Pramaan) — event-driven NSE backtesting with exact Indian statutory costs; friction destroys 48.2% of momentum alpha (Sharpe 0.359 gross to 0.186 net, 10 large-caps 2019-2024); PBO 60% over a 133-configuration sweep; co-author Meet Patel (frontend/UI)
-- [wdiff (weight-diff)](https://aayushbankar.github.io/systems/wdiff/) — published on PyPI as `weight-diff` (github.com/Aayushbankar/wdiff): memory-bounded CPU-only diffing of LLM checkpoints (safetensors/GGUF), 235 automated tests passing; guide: https://aayushbankar.github.io/research/wdiff-diff-llm-weights/
+- [wdiff (weight-diff)](https://aayushbankar.github.io/systems/wdiff/) — published on PyPI as `weight-diff` v0.4.4 (github.com/Aayushbankar/wdiff): memory-bounded CPU-only diffing of LLM checkpoints (safetensors/GGUF), 290/290 tests passing, Rademacher sign-flip RMT + RoPE parity; paper: https://aayushbankar.github.io/papers/WeightDiff_v0.4.4_Paper.pdf ; guide: https://aayushbankar.github.io/research/wdiff-diff-llm-weights/
 - OneTimeShare — ephemeral secret sharing built with Flask and Redis (atomic single-view semantics)
 - IT Department Portal — official Government Polytechnic Gandhinagar IT department website at https://itgpg.github.io/ (Jekyll, GitHub Pages, zero hosting cost)
 - CVE Intelligence Aggregator — NVD/CISA KEV/GitHub Advisories aggregation into SQLite with composite priority scoring
