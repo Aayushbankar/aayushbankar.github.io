@@ -41,12 +41,12 @@ export const findings: Finding[] = [
     index: '00–1',
     stamp: 'CVE-2026-46242',
     title: 'Bad Epoll',
-    domain: 'Kernel Exploit Research',
+    domain: 'Independent CVE Reproduction & Porting',
     target: 'Linux 6.12.67 x86_64 / Android 14 GKI ARM64',
     tagline:
-      'epoll race → UAF → cross-cache reclaim → KASLR leak → JOP pivot → ROP → root. Tier 1 verified. Tier 2: DoS-only (0/102,740).',
+      'Independent reproduction & ARM64 porting: epoll race → UAF → cross-cache → ROP. Tier 1 verified; Tier 2: DoS-only (0/102,740).',
     abstract:
-      'Full exploit chain dissection of an epoll subsystem Use-After-Free in fs/eventpoll.c. Demonstrates cross-cache slab reclamation in kmalloc-192 via msg_msg, /proc/self/fdinfo KASLR bypass, JOP stack pivot to pipe buffer, and ROP commit_creds privilege escalation. Rigorous empirical testing on Android GKI ARM64 reveals 0/102,740 natural hits across 19 experiments, confirming DoS-only viability without debugger assistance.',
+      'Independent reproduction and ARM64 GKI porting study of CVE-2026-46242 (fs/eventpoll.c Use-After-Free). Demonstrates cross-cache slab reclamation in kmalloc-192 via msg_msg, /proc/self/fdinfo KASLR bypass, JOP stack pivot to pipe buffer, and ROP commit_creds privilege escalation on x86_64. Empirical testing on Android GKI ARM64 reveals 0/102,740 natural hits across 19 experiments, confirming DoS-only viability without debugger assistance.',
     chain: [
       {
         phase: '01',
@@ -121,12 +121,12 @@ export const findings: Finding[] = [
     index: '00–2',
     stamp: 'CVE-2026-28576',
     title: 'Android Contacts SQLi',
-    domain: 'Android Framework Security',
+    domain: 'Independent CVE Reproduction & Analysis',
     target: 'Android 17 (security patch level before 2026-07-01)',
     tagline:
-      'targetSdk-gated ENFORCE_STRICT_SQL_CHECKS bypass → boolean oracle via a single-contact picker grant. Full contacts-database disclosure.',
+      'Independent N-day reproduction: targetSdk-gated ENFORCE_STRICT_SQL_CHECKS bypass → boolean oracle via single-contact picker grant.',
     abstract:
-      'Analysis of CVE-2026-28576 (GHSA-ph86-9mcx-3p6r, CVSS v4.0 10.0): Android 17 shipped strict SQL checks behind a targetSdk compat gate (@EnabledAfter(BAKLAVA)), so apps targeting SDK ≤36 skip them. A zero-permission app holding a single-contact picker grant hides a subquery in the query selection and reads the entire contacts database one bit at a time. Cross-checked against the official CVE record and Mobile Hacking Lab’s public PoC; affected versions are Android 17 only (14/15/16 unaffected).',
+      'Independent reproduction and targetSdk-gate analysis of CVE-2026-28576 (GHSA-ph86-9mcx-3p6r, CVSS v4.0 10.0): Android 17 shipped strict SQL checks behind a targetSdk compat gate (@EnabledAfter(BAKLAVA)), so apps targeting SDK ≤36 skip them. A zero-permission app holding a single-contact picker grant hides a subquery in the query selection and reads the entire contacts database one bit at a time. Cross-checked against the official CVE record and Mobile Hacking Lab’s public PoC; affected versions are Android 17 only (14/15/16 unaffected).',
     flow: [
       'Zero-permission app gets the user to pick one contact via the Android 17 system picker and receives a single-contact URI grant.',
       'Strict SQL checks are skipped for the caller: ENFORCE_STRICT_SQL_CHECKS (484953293) is gated @EnabledAfter(BAKLAVA), so targetSdk ≤36 callers take the legacy path.',

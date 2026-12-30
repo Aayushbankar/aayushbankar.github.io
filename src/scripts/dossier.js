@@ -44,14 +44,12 @@ function kineticHero() {
   if (chars.length) {
     gsap.fromTo(
       chars,
-      { yPercent: 125, opacity: 0, rotateZ: 3 },
+      { yPercent: 35 },
       {
         yPercent: 0,
-        opacity: 1,
-        rotateZ: 0,
-        duration: 0.95,
-        stagger: 0.03,
-        ease: 'power4.out',
+        duration: 0.6,
+        stagger: 0.02,
+        ease: 'power3.out',
       }
     );
   }
@@ -60,14 +58,12 @@ function kineticHero() {
   if (fades.length) {
     gsap.fromTo(
       fades,
-      { y: 24, opacity: 0 },
+      { y: 12 },
       {
         y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.08,
-        delay: 0.2,
-        ease: 'power3.out',
+        duration: 0.55,
+        stagger: 0.05,
+        ease: 'power2.out',
       }
     );
   }
