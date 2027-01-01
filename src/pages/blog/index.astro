@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = posts.sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const categories = ['All', 'Systems & Security', 'AI & ML Internals', 'Build Logs', 'Challenge Notes'];
+---
+
+<BaseLayout
+  title="Blog — Deep Notes & Build Logs | Aayush Bankar"
+  description="Short, non-surface-level notes on Linux security, AI/ML weight internals, 30-day challenge logs, and real engineering failures."
+>
+  <div class="wrap-wide pt-10 pb-28 sm:py-16">
+    <header class="mb-10">
+      <p class="eyebrow mb-3"><span class="tick">§</span><span>BLOG &amp; DAILY LOGS</span></p>
+      <h1 class="display display-lg text-bone-50">Engineering Notes &amp; Deep Dives</h1>
+      <p class="lede mt-4 max-w-3xl">
+        Focused dispatches on systems security, ML internals, and documented failures — companion to the formal Research &amp; Verification Ledger.
+      </p>
+    </header>
+
+    <!-- Cross-links to Research & Systems -->
+    <div class="flex flex-wrap items-center gap-3 mb-8 text-xs font-micro">
+      <a href="/research" class="btn btn-ghost !py-1.5 !px-3.5 !text-[11px]">Formal CVE Research ↗</a>
+      <a href="/systems" class="btn btn-ghost !py-1.5 !px-3.5 !text-[11px]">Flagship Systems ↗</a>
+      <a href="/ledger" class="btn btn-ghost !py-1.5 !px-3.5 !text-[11px]">Verification Ledger ↗</a>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="flex flex-wrap gap-2 mb-10" id="blog-filters">
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-cat={cat}
+          class:list={[
+            'blog-filter-btn font-micro text-[11px] tracking-wider px-3.5 py-1.5 rounded-full border transition-all cursor-pointer',
+            cat === 'All'
+              ? 'bg-ember-500/15 text-ember-400 border-ember-500/40 font-semibold'
+              : 'bg-ink-900/70 text-bone-400 border-bone-50/10 hover:text-bone-50 hover:border-bone-50/25',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="blog-grid">
+      {sortedPosts.map((post) => {
+        const wordCount = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(wordCount / 200));
+        return (
+          <article
+            data-category={post.data.category}
+            class="blog-card card card-glare p-6 sm:p-7 flex flex-col justify-between bg-ink-900/90 border border-bone-50/12 rounded-2xl hover:border-ember-500/40 transition-all"
+          >
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-micro">
+                <span class="chip chip-brass !text-[10px]">{post.data.category}</span>
+                {post.data.dayNumber !== undefined && (
+                  <span class="stamp !text-[9px] !py-0.5 !px-2">DAY {String(post.data.dayNumber).padStart(2, '0')}</span>
+                )}
+                <time class="text-bone-500" datetime={post.data.publishDate.toISOString()}>
+                  {post.data.publishDate.toISOString().split('T')[0]}
+                </time>
+                <span class="text-bone-600">&bull;</span>
+                <span class="text-bone-500">{mins} min read</span>
+              </div>
+
+              <h2 class="display text-2xl text-bone-50 leading-snug mb-3">
+                <a href={`/blog/${post.id}`} class="hover:text-ember-400 transition-colors">
+                  {post.data.title}
+                </a>
+              </h2>
+
+              <p class="text-sm text-bone-300 leading-relaxed mb-5">
+                {post.data.description}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-bone-50/10 flex items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                {(post.data.tags ?? []).slice(0, 3).map((tag) => (
+                  <span class="font-micro text-[10px] px-2 py-0.5 rounded bg-ink-950 border border-bone-50/10 text-bone-400">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={`/blog/${post.id}`}
+                class="font-micro text-xs text-ember-400 hover:text-ember-300 whitespace-nowrap shrink-0"
+              >
+                Read Note →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  document.addEventListener('astro:page-load', () => {
+    const btns = document.querySelectorAll('.blog-filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat');
+        btns.forEach((b) => {
+          b.className = 'blog-filter-btn font-micro text-[11px] tracking-wider px-3.5 py-1.5 rounded-full border transition-all cursor-pointer bg-ink-900/70 text-bone-400 border-bone-50/10 hover:text-bone-50 hover:border-bone-50/25';
+        });
+        btn.className = 'blog-filter-btn font-micro text-[11px] tracking-wider px-3.5 py-1.5 rounded-full border transition-all cursor-pointer bg-ember-500/15 text-ember-400 border-ember-500/40 font-semibold';
+        cards.forEach((card) => {
+          const c = card.getAttribute('data-category');
+          card.style.display = cat === 'All' || c === cat ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>

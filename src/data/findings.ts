@@ -145,4 +145,32 @@ export const findings: Finding[] = [
     repoUrl: 'https://github.com/Aayushbankar/cve-2026-28576',
     articleSlug: 'cve-2026-28576-android-contacts-sqli',
   },
+  {
+    index: '00–3',
+    stamp: 'CVE-2026-136270',
+    title: 'glib*hit (OUTPUT_CHARSET)',
+    domain: 'Independent CVE Reproduction & Analysis',
+    target: 'Arch Linux (glibc 2.44) vs. Debian 12 (2.36-9+deb12u15)',
+    tagline:
+      '26-year-old glibc AT_SECURE bypass: 184 format leaks across 10/13 setuid binaries on Arch 2.44; blocked on Debian 12; 500k ASLR retries → 0 shells.',
+    abstract:
+      'Empirical reproduction of CVE-2026-136270 (GLIBC-SA-2026-0033): AT_SECURE fails to strip OUTPUT_CHARSET, allowing UTF-7 gconv buffer overruns into vfprintf() on pre-auth gettext() errors. Verified 184 leak positions (11 PIE, 129 stack) at offset 4572 across 10/13 setuid binaries on Arch 2.44, confirmed Debian 12 backport immunity (0 leaks across 1000-10000), and documented 5 dead ends (missing su -Z, stack shift, hardcoded gadgets, 500k failed ASLR attempts).',
+    flow: [
+      'Setuid binary launches in AT_SECURE mode; LD_PRELOAD is stripped but OUTPUT_CHARSET survives.',
+      'Pre-auth error (su -l -p under LANG=de_DE.UTF-8) calls gettext() and warnx() before PAM drops privileges.',
+      'gettext() reads OUTPUT_CHARSET=UTF-7//<payload> via getenv() instead of __libc_secure_getenv().',
+      'UTF-7 gconv encoder drops NUL termination, merging translated text with 4,572-byte padding + %p/%n.',
+      'vfprintf() executes format specifiers as euid=0, leaking 184 stack/PIE pointers.',
+    ],
+    verifiedTargets: [
+      'Arch Linux (glibc 2.44, util-linux 2.42.4) — VULNERABLE: 184 leaks at offset 4572 across 10/13 setuid binaries',
+      'Debian 12 (glibc 2.36-9+deb12u15) — PATCHED: 0 leaks across offsets 1000-10000 via local-CVE-2026-136270-fix.patch',
+    ],
+    defenses: [
+      'Upgrade glibc to 2.45+ (commit 360590d3) or distro backport (Debian 2.36-9+deb12u15+) and reboot running services.',
+      'Audit setuid binaries calling setlocale()/gettext()/warnx() prior to dropping privileges.',
+    ],
+    repoUrl: 'https://github.com/Aayushbankar',
+    articleSlug: 'cve-2026-136270-glibc-output-charset',
+  },
 ];

@@ -18,13 +18,24 @@ interface Props {
 }
 
 const {
-  title = 'Aayush Bankar — Systems Security, Kernel CVEs & LLM Weight Auditing',
-  description = 'Systems security researcher & Diploma IT candidate (Sem 6). Author of WeightDiff (wdiff v0.4.4, PyPI), Linux/Android CVE reproductions (CVE-2026-46242, CVE-2026-28576), and Rust/eBPF engines.',
+  title = 'Aayush Bankar — Systems Security & ML Tooling',
+  description = 'Systems security researcher & Diploma IT candidate. Author of WeightDiff (wdiff v0.4.4, PyPI), Linux/Android CVE reproductions, and Rust/eBPF engines.',
   image = '/og.png',
-  keywords = 'Aayush Bankar, WeightDiff, wdiff, weight-diff, LLM weight diffing, Random Matrix Theory, RMT sign-flip, CVE-2026-46242, CVE-2026-28576, Linux kernel security, Android security, Rust eBPF, Systems Security Internship',
+  keywords = 'Aayush Bankar, WeightDiff, wdiff, weight-diff, Random Matrix Theory, CVE-2026-136270, CVE-2026-46242, CVE-2026-28576, Linux kernel security, Android security, Rust eBPF',
   ogType = 'website',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
 } = Astro.props;
+
+function clampText(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut) + '…';
+}
+
+const seoTitle = clampText(title, 60);
+const seoDescription = clampText(description, 155);
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteJsonLd = {
@@ -63,9 +74,9 @@ const siteJsonLd = {
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
+    <title>{seoTitle}</title>
+    <meta name="title" content={seoTitle} />
+    <meta name="description" content={seoDescription} />
     <meta name="keywords" content={keywords} />
     <meta name="robots" content={robots} />
     <meta name="author" content="Aayush Bankar" />
@@ -74,15 +85,15 @@ const siteJsonLd = {
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Aayush Bankar — Systems Security & ML Tooling" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={seoTitle} />
+    <meta name="twitter:description" content={seoDescription} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
 
     <meta name="theme-color" content="#0c0c0b" />

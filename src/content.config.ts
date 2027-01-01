@@ -24,4 +24,26 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { research };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishDate: z.date(),
+    updatedDate: z.date().optional(),
+    draft: z.boolean().default(false).optional(),
+    author: z.string().default('Aayush Bankar'),
+    category: z.enum([
+      'Systems & Security',
+      'AI & ML Internals',
+      'Build Logs',
+      'Challenge Notes',
+    ]),
+    tags: z.array(z.string()),
+    series: z.string().optional(),
+    dayNumber: z.number().optional(),
+    relatedResearchSlug: z.string().optional(),
+  }),
+});
+
+export const collections = { research, blog };
